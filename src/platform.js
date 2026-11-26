@@ -7,7 +7,7 @@ window.PLATFORM = (function () {
     try {
       if (window.ColorboxAI && typeof window.ColorboxAI.getFullscreenSafeTop === 'function') px = Number(window.ColorboxAI.getFullscreenSafeTop()) || 0;
     } catch (e) { px = 0; }
-    if (px > 0) { document.documentElement.style.setProperty('--host-top', Math.round(px) + 'px'); safeTopApplied = true; }
+    if (px > 0) { document.documentElement.style.setProperty('--host-top', Math.round(px) + 'px'); document.documentElement.classList.add('inHost'); safeTopApplied = true; }
   }
   var sharing = false;
   // 返回 {ok, msg}；onStage 汇报进度：checking / uploading / opening
@@ -43,6 +43,37 @@ window.PLATFORM = (function () {
       return {ok: false, msg: '晒战绩没成功，稍后再点一次。'};
     } finally { sharing = false; }
   }
+  // 激励视频：玩家主动点击后调用。只有 App 确认奖励到账才算成功；失败不补发、不自动重试。
+  var rewarding = false;
+  async function reward() {
+    if (rewarding) return {ok: false, busy: true, msg: '视频正在播放，看完再点。'};
+    var C = window.ColorboxAI;
+    if (!C || !C.vatask) return {ok: false, msg: '请在虎扑 App 内打开这个游戏，再来解锁。'};
+    rewarding = true;
+    try {
+      var res = await window.ColorboxAI.vatask.completeRewardVideo();
+      if (res && res.code === 200 && res.data && res.data.rewarded === true) {
+        try { await window.ColorboxAI.vatask.getActivityTaskState(); } catch (e) {}
+        return {ok: true, msg: '已解锁完整成分榜。'};
+      }
+      // 本期的视频任务已经完成过（App 记录在案），直接沿用这次解锁，不再要求重看
+      if (res && res.data && res.data.reason === 'UNAVAILABLE') {
+        var state = null;
+        try { state = await window.ColorboxAI.vatask.getActivityTaskState(); } catch (e) { state = null; }
+        var tasks = state && state.code === 200 && state.data && Array.isArray(state.data.tasks) ? state.data.tasks : [];
+        if (tasks.some(function (t) { return t && t.taskCode === 'reward' && t.status === 'completed'; })) return {ok: true, msg: '你这一期已经看过视频了，直接解锁。'};
+      }
+      return {ok: false, msg: (res && res.message) || '视频没有播放成功，稍后再点一次。'};
+    } catch (e) {
+      return {ok: false, msg: '视频没有播放成功，稍后再点一次。'};
+    } finally { rewarding = false; }
+  }
   applySafeTop();
-  return {applySafeTop: applySafeTop, share: share};
+  // App 可能晚一点才把安全距离准备好：页面就绪、加载完成和稍后各补读一次，读到就不再读。
+  if (!safeTopApplied) {
+    document.addEventListener('DOMContentLoaded', applySafeTop);
+    window.addEventListener('load', applySafeTop);
+    setTimeout(applySafeTop, 300); setTimeout(applySafeTop, 1500);
+  }
+  return {applySafeTop: applySafeTop, share: share, reward: reward};
 })();

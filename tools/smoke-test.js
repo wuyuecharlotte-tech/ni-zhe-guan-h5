@@ -16,6 +16,18 @@ function mockSdk(mode) {
     auth: {getUserInfo: async () => { log('getUserInfo'); return mode === 'nologin' ? {code: 200, message: 'ok', data: {islogin: 0}} : {code: 200, message: 'ok', data: {islogin: 1}}; }},
     oss: {uploadFile: async (p) => { log('uploadFile', {isBlob: p.file instanceof Blob, size: p.file.size, type: p.file.type}); if (mode === 'uploadfail') throw new Error('网络开小差了'); return {downloadUrl: 'https://i1.hoopchina.com.cn/poster.png', name: 'poster.png'}; }},
     bbsConfig: {get: async () => { log('bbsConfig'); return mode === 'notag' ? {bbsTagId: ''} : {bbsTopicId: '85', bbsTagId: '152660', bbsTopicName: '湿乎乎的话题', bbsTagName: '你这冠算不算'}; }},
+    vatask: {
+      completeRewardVideo: async () => {
+        log('completeRewardVideo');
+        if (mode === 'adskip') return {code: 400, message: '没有看完视频，奖励未到账', data: {rewarded: false, reason: 'NOT_REWARDED'}};
+        if (mode === 'addone') return {code: 422, message: '任务暂不可用', data: {rewarded: false, reason: 'UNAVAILABLE'}};
+        return {code: 200, message: 'ok', data: {rewarded: true}};
+      },
+      getActivityTaskState: async () => {
+        log('getActivityTaskState');
+        return {code: 200, message: 'ok', data: {availableChanceCount: 1, tasks: [{id: 't1', taskCode: 'reward', title: '看视频', status: mode === 'addone' ? 'completed' : 'pending', chanceGrantCount: 1}]}};
+      }
+    },
     request: {bbs: {openPostEditor: async (p) => { log('openPostEditor', p); return mode === 'editorfail' ? {code: 500, message: '编辑器暂时打不开'} : {code: 200, message: 'ok', schema: 'x'}; }}}
   };
 }
@@ -79,6 +91,29 @@ function mockSdk(mode) {
     const tip = await pg.textContent('.posterTip'); const calls = await pg.evaluate(() => window.__calls);
     check('晒战绩·' + mode + '（提示：' + tip + '）', tip.includes(want) && verify(calls));
     check('晒战绩·' + mode + '·海报仍在', await pg.$('.posterModal img'));
+    await pg.context().close();
+  }
+
+  // 看视频解锁完整成分榜：看完 / 没看完 / 本期已看过 / 不在 App 内
+  const ads = {ok: [true, ''], adskip: [false, '没有看完视频'], addone: [true, ''], outside: [false, '请在虎扑 App 内打开']};
+  const fullCount = async (page) => (await page.locator('.fullMix li').count());
+  for (const [mode, [unlocks, want]] of Object.entries(ads)) {
+    pg = await open(mode);
+    await pg.click('[data-act=start]'); await playAll(pg, info.james);
+    check('看视频·' + mode + '·解锁前不显示完整榜', (await fullCount(pg)) === 0);
+    await pg.click('[data-act=unlock]');
+    if (unlocks) {
+      await pg.waitForSelector('.fullMix li');
+      check('看视频·' + mode + '·解锁后列出 20 位', (await fullCount(pg)) === 20);
+      await pg.reload(); await pg.click('[data-act=continue]');
+      check('看视频·' + mode + '·刷新后仍然解锁', (await fullCount(pg)) === 20);
+      await pg.click('[data-act=reset]'); await playAll(pg, info.james);
+      check('看视频·' + mode + '·新开一局要重新解锁', (await fullCount(pg)) === 0);
+    } else {
+      await pg.waitForFunction(() => !document.querySelector('[data-act=unlock]').disabled);
+      const tip = await pg.textContent('.unlockStatus');
+      check('看视频·' + mode + '（提示：' + tip + '）', tip.includes(want) && (await fullCount(pg)) === 0);
+    }
     await pg.context().close();
   }
 

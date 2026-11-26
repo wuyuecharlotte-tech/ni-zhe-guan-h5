@@ -36,3 +36,6 @@ body{padding-top:max(env(safe-area-inset-top,0px),var(--host-top,0px));padding-b
 .hero h1{white-space:normal;font-size:clamp(2.1rem,6.2vw,4.6rem);letter-spacing:-.05em;line-height:1.12}.heroLead{display:block;font-size:.5em;letter-spacing:0;color:var(--orange);margin-bottom:.25em}
 @media(max-width:700px){.hero h1{font-size:clamp(1.9rem,9vw,2.8rem)}}
 .bootFail{border:1px solid var(--orange);padding:.8rem 1rem;margin:1rem 0;color:var(--ivory)}.bootFail button{margin-top:.6rem}
+.unlockBox{border:1px dashed var(--line);padding:.7rem .8rem;margin:.2rem 0 1rem}.unlockBox p{margin:.2rem 0 .5rem}.unlockStatus{margin-top:.5rem!important;min-height:1.2em}.fullMix{padding-left:1.6rem;margin:.2rem 0 1rem}.fullMix li{border-bottom:1px solid var(--line);padding:.32rem 0;overflow:hidden}.fullMix li b{float:right;color:var(--orange);font-variant-numeric:tabular-nums;white-space:nowrap}
+.inHost .posterModal{padding-top:calc(var(--host-top,0px) + 48px)}.inHost .top{padding-right:104px}
+.inHost body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--host-top,0px);background:var(--bg);z-index:15}

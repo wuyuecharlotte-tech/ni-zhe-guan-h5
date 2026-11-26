@@ -1,11 +1,11 @@
 {
-  "sourceSha256": "6a6a3710966b426cb54c576ec17f9d0296ba8ddebfc3a9f5a25eeaeded68dbea",
+  "sourceSha256": "8818fb35c9d58562cfab31c02d7683eb3e4adbab6e3e05a48b1d350fdf01827b",
   "api": {
     "success": true,
     "schemaVersion": "code_package_validation_v1",
     "validatorVersion": "source-package-static-v18",
-    "requestId": "req-npq",
-    "packageSha256": "8ad8bd82319adf9920f675c8267c4e9778fbb6903d160ddbd32a06eae63f94b9",
+    "requestId": "req-1hsm",
+    "packageSha256": "177fa0e00e2650b8da77d7781286bc130527e6d96867f615aac4d1ae2801a049",
     "submissionAllowed": true,
     "data": {
       "schemaVersion": "security_review_json_v1",
@@ -14,7 +14,7 @@
       "summary": "未发现明显风险，发布安全门禁检查通过。",
       "package": {
         "packageId": "",
-        "archiveSha256": "8ad8bd82319adf9920f675c8267c4e9778fbb6903d160ddbd32a06eae63f94b9",
+        "archiveSha256": "177fa0e00e2650b8da77d7781286bc130527e6d96867f615aac4d1ae2801a049",
         "fileCount": 4,
         "analyzedFileCount": 1,
         "skippedFileCount": 3

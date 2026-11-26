@@ -6,12 +6,12 @@
 
  // 进度存在本机：关掉页面再打开可以接着玩；读不到或数据不对就从头开始。
  const SAVE_KEY="nzg-career-v1";
- const letters="ABCDE"; let page="home",picks=[],idx=0,selected=null,finished=false;
+ const letters="ABCDE"; let page="home",picks=[],idx=0,selected=null,finished=false,unlocked=false;
  try{
   const sv=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");
-  if(sv&&Array.isArray(sv.picks)&&sv.picks.length<=nodes.length&&sv.picks.every((v,i)=>Number.isInteger(v)&&v>=0&&(v<nodes[i].options.length||(v===nodes[i].options.length&&(nodes[i].useSkill||nodes[i].relationshipPayoff))))){picks=sv.picks;finished=sv.finished===true&&picks.length===nodes.length;}
+  if(sv&&Array.isArray(sv.picks)&&sv.picks.length<=nodes.length&&sv.picks.every((v,i)=>Number.isInteger(v)&&v>=0&&(v<nodes[i].options.length||(v===nodes[i].options.length&&(nodes[i].useSkill||nodes[i].relationshipPayoff))))){picks=sv.picks;finished=sv.finished===true&&picks.length===nodes.length;unlocked=finished&&sv.unlocked===true;}
  }catch{}
- const save=()=>{try{localStorage.setItem(SAVE_KEY,JSON.stringify({picks,finished}));}catch{}};
+ const save=()=>{try{localStorage.setItem(SAVE_KEY,JSON.stringify({picks,finished,unlocked}));}catch{}};
  const btn=(cls,act,label,extra={})=>h("button",{class:cls,"data-act":act,...extra},label);
  const art=(name,caption,cls="sceneArt")=>h("figure",{class:cls},h("img",{src:"art/"+name+".webp",alt:caption,...(cls==="heroArt"?{fetchpriority:"high"}:{loading:"lazy"})}));
  const headline=s=>String(s??"").replace(/^《|》$/g,"");
@@ -98,13 +98,16 @@
  function getResult(){
   const james=routes.find(r=>r.name.includes("詹姆斯"));
   const exact=nodes.every((n,i)=>n.james===picks[i]);
-  if(exact&&james)return {exact,mix:[{r:james,pct:100}],other:0};
+  if(exact&&james)return {exact,mix:[{r:james,pct:100}],other:0,all:routes.map(r=>({r,pct:r===james?100:0}))};
   const raw=routes.map(r=>{const m=r.anchors.filter(([i,o])=>picks[i]===o).length;return {r,m,w:Math.pow(m/r.anchors.length,STEEP)*(STAR[shortName(r.name)]||1)};}).filter(x=>x.m>0).sort((a,b)=>b.w-a.w||b.m-a.m);
   const sum=raw.reduce((t,x)=>t+x.w,0);
   const mix=sum?raw.slice(0,4).map(x=>({r:x.r,pct:Math.round(x.w/sum*100)})).filter(x=>x.pct>=3):[];
   let over=mix.reduce((t,x)=>t+x.pct,0)-100;
   for(let k=mix.length-1;k>=0&&over>0;k--){const cut=Math.min(over,mix[k].pct-1);mix[k].pct-=cut;over-=cut;}
-  return {exact:false,mix,other:Math.max(0,100-mix.reduce((t,x)=>t+x.pct,0))};
+  // 完整成分榜：20 位球星全部列出，按占比从高到低（看视频解锁）
+  const share=new Map(raw.map(x=>[x.r,sum?x.w/sum*100:0]));
+  const all=routes.map(r=>({r,pct:share.get(r)||0})).sort((a,b)=>b.pct-a.pct);
+  return {exact:false,mix,other:Math.max(0,100-mix.reduce((t,x)=>t+x.pct,0)),all};
  }
  const badges={
   stats:{title:"技术统计优先",one:"赛后看了一眼表格；论坛说这叫认真。",more:"录像还没剪完，你的里程碑海报已经出了三版。",fan:"护卫队：数据是一场一场打出来的，你刷一个试试。",hot:"哥们，你的赛后回顾怎么还能按列排序？"},
@@ -137,6 +140,13 @@
   const leaning=jamesPicks>=3&&jamesDims.length>=2&&jamesPoints>=4;
   return {sums,flagged,dimensions,leaning};
  }
+ async function unlockFull(button){
+  if(button.disabled)return; button.disabled=true;
+  const st=app.querySelector(".unlockStatus"); if(st)st.textContent="正在准备视频…";
+  const res=await window.PLATFORM.reward();
+  if(res.ok){unlocked=true;save();draw();const h2=[...app.querySelectorAll("h2")].find(x=>x.textContent==="完整成分榜");h2?.scrollIntoView?.({block:"start"});return;}
+  if(st)st.textContent=res.msg; button.disabled=false;
+ }
  let lastPoster=null,posterBusy=false;
  async function openPoster(){
   if(posterBusy||!lastPoster)return; posterBusy=true;
@@ -164,7 +174,8 @@
   document.body.append(modal);postBtn.focus();
  }
  function result(){
-  const {exact,mix,other}=getResult(),a=audit();
+  const {exact,mix,other,all}=getResult(),a=audit();
+  const pctText=v=>v>=1?Math.round(v)+"%":v>0?"不到 1%":"0%";
   const heading=mix.length?mix.slice(0,2).map(x=>shortName(x.r.name)+" "+x.pct+"%").join(" + "):"自成一派";
   const mixText=mix.map(x=>shortName(x.r.name)+" "+x.pct+"%").join("、")+(other?"、其他球星 "+other+"%":"");
   const opener=exact?"真正的詹姆斯。从选秀夜打到最后一场发布会，连场外的几次关键决定都对上了。首冠只是把你送上论坛首页。":a.leaning?"鉴定备注：你这路子，有点詹。数据、话筒和下一份阵容名单，刚好都排在你最先要看的东西里。":mix.length?"按你这 "+nodes.length+" 站的选择，论坛给你做了一次成分鉴定。像谁，不等于复制了谁的冠军数。":"你的路线对不上任何一位球星原型。论坛没能给你贴一个整齐的标签。";
@@ -183,6 +194,8 @@
     mix.map(({r,pct})=>h("div",{class:"mixRow"},h("div",{class:"mixHead"},h("b",null,r.name),h("span",{class:"mixPct"},pct+"%")),h("div",{class:"mixBar"},h("div",{width:pct+"%"})),h("p",{class:"chosen"},r.title))),
     other?h("div",{class:"mixRow"},h("div",{class:"mixHead"},h("b",{class:"mixOther"},"其他球星"),h("span",{class:"mixPct"},other+"%")),h("div",{class:"mixBar"},h("div",{width:other+"%"}))):null),
     h("p",{class:"chosen mb"},mix[0].r.name+"："+mix[0].r.description)]:null,
+   unlocked?[h("h2",null,"完整成分榜"),h("ol",{class:"fullMix"},all.map(({r,pct})=>h("li",null,h("span",null,r.name),h("b",null,pctText(pct)))))]
+    :h("div",{class:"unlockBox"},h("p",{class:"small"},"上面只列了占比最高的几位。想看 "+routes.length+" 位球星各占多少？"),btn("ghost","unlock","看一段视频，解锁完整成分榜"),h("p",{class:"small unlockStatus","aria-live":"polite"})),
    forum(hot,"生涯结算",null,true),
    ranked.length?[h("h2",null,"论坛翻出来的旧账"),h("div",{class:"resultGrid mb"},ranked.map(k=>h("div",{class:"score"},
     h("b",null,badges[k].title),h("p",null,a.sums[k]===1?badges[k].one:badges[k].more),h("p",{class:"small"},badges[k].fan),h("span",{class:"small"},"触发 "+a.sums[k]+" 次"))))]:null,
@@ -211,9 +224,10 @@
    case "poster":openPoster();break;
    case "continue":case "start":window.PLATFORM?.applySafeTop();resume();break;
    case "home":page="home";draw(true);break;
-   case "reset":picks=[];finished=false;save();resume();break;
+   case "reset":picks=[];finished=false;unlocked=false;save();resume();break;
+   case "unlock":unlockFull(b);break;
    case "back":if(page==="result"){idx=nodes.length-1;page="play";}else idx=Math.max(0,idx-1);selected=picks[idx]??null;draw(true);break;
-   case "next":if(!Number.isInteger(selected))return;picks=picks.slice(0,idx);picks.push(selected);finished=picks.length===nodes.length;save();if(finished)page="result";else{idx++;selected=null;}draw(true);break;
+   case "next":if(!Number.isInteger(selected))return;picks=picks.slice(0,idx);picks.push(selected);unlocked=false;finished=picks.length===nodes.length;save();if(finished)page="result";else{idx++;selected=null;}draw(true);break;
   }
  });
  draw();

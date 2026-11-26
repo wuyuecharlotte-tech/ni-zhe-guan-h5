@@ -7,7 +7,9 @@
     "colorbox-auth-get-user-info",
     "colorbox-fullscreen-safe-top",
     "colorbox-oss-upload-file",
-    "colorbox-request-bbs-open-post-editor"
+    "colorbox-request-bbs-open-post-editor",
+    "colorbox-vatask-complete-reward-video",
+    "colorbox-vatask-get-activity-task-state"
   ]
 }
 </script>
@@ -57,9 +59,12 @@ body{padding-top:max(env(safe-area-inset-top,0px),var(--host-top,0px));padding-b
 .hero h1{white-space:normal;font-size:clamp(2.1rem,6.2vw,4.6rem);letter-spacing:-.05em;line-height:1.12}.heroLead{display:block;font-size:.5em;letter-spacing:0;color:var(--orange);margin-bottom:.25em}
 @media(max-width:700px){.hero h1{font-size:clamp(1.9rem,9vw,2.8rem)}}
 .bootFail{border:1px solid var(--orange);padding:.8rem 1rem;margin:1rem 0;color:var(--ivory)}.bootFail button{margin-top:.6rem}
+.unlockBox{border:1px dashed var(--line);padding:.7rem .8rem;margin:.2rem 0 1rem}.unlockBox p{margin:.2rem 0 .5rem}.unlockStatus{margin-top:.5rem!important;min-height:1.2em}.fullMix{padding-left:1.6rem;margin:.2rem 0 1rem}.fullMix li{border-bottom:1px solid var(--line);padding:.32rem 0;overflow:hidden}.fullMix li b{float:right;color:var(--orange);font-variant-numeric:tabular-nums;white-space:nowrap}
+.inHost .posterModal{padding-top:calc(var(--host-top,0px) + 48px)}.inHost .top{padding-right:104px}
+.inHost body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--host-top,0px);background:var(--bg);z-index:15}
 </style>
 </head><body>
-<header class="top"><button type="button" class="wordmark" data-home aria-label="回到首页"><span class="ball" aria-hidden="true">◉</span> 这次你要活成谁？</button><span class="edition"><b>V0.6</b></span></header>
+<header class="top"><button type="button" class="wordmark" data-home aria-label="回到首页"><span class="ball" aria-hidden="true">◉</span> 这次你要活成谁？</button></header>
 <!-- 首屏内容直接写在页面里：不等任何脚本，页面一到就能看到。脚本启动后会接管这一块。 -->
 <main id="app" aria-live="polite"><section class="hero"><div class="heroText"><div class="kicker">生涯模式 / 名利、篮球与论坛</div><h1><span class="heroLead">选秀出道，</span>这次你要活成谁？</h1><p>同一场球，教练看录像，球迷看比分，评论区看截图。你决定怎么打球，他们决定怎么记住你。</p><div class="actions"><button class="primary" data-act="start">进入选秀夜</button></div></div><figure class="heroArt"><img src="art/arena.webp" alt="球员从昏暗通道走向球场" fetchpriority="high"></figure></section><p class="under" id="bootNote"></p></main>
 <noscript>请启用 JavaScript 后试玩。</noscript>
@@ -139,6 +144,7 @@ window.PLATFORM = (function() {
     }
     if (px > 0) {
       document.documentElement.style.setProperty("--host-top", Math.round(px) + "px");
+      document.documentElement.classList.add("inHost");
       safeTopApplied = true;
     }
   }
@@ -192,8 +198,48 @@ window.PLATFORM = (function() {
       sharing = false;
     }
   }
+  var rewarding = false;
+  async function reward() {
+    if (rewarding) return { ok: false, busy: true, msg: "视频正在播放，看完再点。" };
+    var C = window.ColorboxAI;
+    if (!C || !C.vatask) return { ok: false, msg: "请在虎扑 App 内打开这个游戏，再来解锁。" };
+    rewarding = true;
+    try {
+      var res = await window.ColorboxAI.vatask.completeRewardVideo();
+      if (res && res.code === 200 && res.data && res.data.rewarded === true) {
+        try {
+          await window.ColorboxAI.vatask.getActivityTaskState();
+        } catch (e) {
+        }
+        return { ok: true, msg: "已解锁完整成分榜。" };
+      }
+      if (res && res.data && res.data.reason === "UNAVAILABLE") {
+        var state = null;
+        try {
+          state = await window.ColorboxAI.vatask.getActivityTaskState();
+        } catch (e) {
+          state = null;
+        }
+        var tasks = state && state.code === 200 && state.data && Array.isArray(state.data.tasks) ? state.data.tasks : [];
+        if (tasks.some(function(t) {
+          return t && t.taskCode === "reward" && t.status === "completed";
+        })) return { ok: true, msg: "你这一期已经看过视频了，直接解锁。" };
+      }
+      return { ok: false, msg: res && res.message || "视频没有播放成功，稍后再点一次。" };
+    } catch (e) {
+      return { ok: false, msg: "视频没有播放成功，稍后再点一次。" };
+    } finally {
+      rewarding = false;
+    }
+  }
   applySafeTop();
-  return { applySafeTop, share };
+  if (!safeTopApplied) {
+    document.addEventListener("DOMContentLoaded", applySafeTop);
+    window.addEventListener("load", applySafeTop);
+    setTimeout(applySafeTop, 300);
+    setTimeout(applySafeTop, 1500);
+  }
+  return { applySafeTop, share, reward };
 })();
 
 /* ---- dom.js ---- */
@@ -962,18 +1008,19 @@ var __spreadValues = (a, b) => {
   if (!(nodes == null ? void 0 : nodes.length) || !(routes == null ? void 0 : routes.length)) return;
   const SAVE_KEY = "nzg-career-v1";
   const letters = "ABCDE";
-  let page = "home", picks = [], idx = 0, selected = null, finished = false;
+  let page = "home", picks = [], idx = 0, selected = null, finished = false, unlocked = false;
   try {
     const sv = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
     if (sv && Array.isArray(sv.picks) && sv.picks.length <= nodes.length && sv.picks.every((v, i) => Number.isInteger(v) && v >= 0 && (v < nodes[i].options.length || v === nodes[i].options.length && (nodes[i].useSkill || nodes[i].relationshipPayoff)))) {
       picks = sv.picks;
       finished = sv.finished === true && picks.length === nodes.length;
+      unlocked = finished && sv.unlocked === true;
     }
   } catch (e) {
   }
   const save = () => {
     try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify({ picks, finished }));
+      localStorage.setItem(SAVE_KEY, JSON.stringify({ picks, finished, unlocked }));
     } catch (e) {
     }
   };
@@ -1104,7 +1151,7 @@ var __spreadValues = (a, b) => {
   function getResult() {
     const james = routes.find((r) => r.name.includes("詹姆斯"));
     const exact = nodes.every((n, i) => n.james === picks[i]);
-    if (exact && james) return { exact, mix: [{ r: james, pct: 100 }], other: 0 };
+    if (exact && james) return { exact, mix: [{ r: james, pct: 100 }], other: 0, all: routes.map((r) => ({ r, pct: r === james ? 100 : 0 })) };
     const raw = routes.map((r) => {
       const m = r.anchors.filter(([i, o]) => picks[i] === o).length;
       return { r, m, w: Math.pow(m / r.anchors.length, STEEP) * (STAR[shortName(r.name)] || 1) };
@@ -1117,7 +1164,9 @@ var __spreadValues = (a, b) => {
       mix[k].pct -= cut;
       over -= cut;
     }
-    return { exact: false, mix, other: Math.max(0, 100 - mix.reduce((t, x) => t + x.pct, 0)) };
+    const share = new Map(raw.map((x) => [x.r, sum ? x.w / sum * 100 : 0]));
+    const all = routes.map((r) => ({ r, pct: share.get(r) || 0 })).sort((a, b) => b.pct - a.pct);
+    return { exact: false, mix, other: Math.max(0, 100 - mix.reduce((t, x) => t + x.pct, 0)), all };
   }
   const badges = {
     stats: { title: "技术统计优先", one: "赛后看了一眼表格；论坛说这叫认真。", more: "录像还没剪完，你的里程碑海报已经出了三版。", fan: "护卫队：数据是一场一场打出来的，你刷一个试试。", hot: "哥们，你的赛后回顾怎么还能按列排序？" },
@@ -1153,6 +1202,24 @@ var __spreadValues = (a, b) => {
     const jamesDims = JAMES_KEYS.filter((k) => sums[k] > 0), jamesPoints = JAMES_KEYS.reduce((t, k) => t + sums[k], 0);
     const leaning = jamesPicks >= 3 && jamesDims.length >= 2 && jamesPoints >= 4;
     return { sums, flagged, dimensions, leaning };
+  }
+  async function unlockFull(button) {
+    var _a2;
+    if (button.disabled) return;
+    button.disabled = true;
+    const st = app.querySelector(".unlockStatus");
+    if (st) st.textContent = "正在准备视频…";
+    const res = await window.PLATFORM.reward();
+    if (res.ok) {
+      unlocked = true;
+      save();
+      draw();
+      const h2 = [...app.querySelectorAll("h2")].find((x) => x.textContent === "完整成分榜");
+      (_a2 = h2 == null ? void 0 : h2.scrollIntoView) == null ? void 0 : _a2.call(h2, { block: "start" });
+      return;
+    }
+    if (st) st.textContent = res.msg;
+    button.disabled = false;
   }
   let lastPoster = null, posterBusy = false;
   async function openPoster() {
@@ -1207,7 +1274,8 @@ var __spreadValues = (a, b) => {
     postBtn.focus();
   }
   function result() {
-    const { exact, mix, other } = getResult(), a = audit();
+    const { exact, mix, other, all } = getResult(), a = audit();
+    const pctText = (v) => v >= 1 ? Math.round(v) + "%" : v > 0 ? "不到 1%" : "0%";
     const heading = mix.length ? mix.slice(0, 2).map((x) => shortName(x.r.name) + " " + x.pct + "%").join(" + ") : "自成一派";
     const mixText = mix.map((x) => shortName(x.r.name) + " " + x.pct + "%").join("、") + (other ? "、其他球星 " + other + "%" : "");
     const opener = exact ? "真正的詹姆斯。从选秀夜打到最后一场发布会，连场外的几次关键决定都对上了。首冠只是把你送上论坛首页。" : a.leaning ? "鉴定备注：你这路子，有点詹。数据、话筒和下一份阵容名单，刚好都排在你最先要看的东西里。" : mix.length ? "按你这 " + nodes.length + " 站的选择，论坛给你做了一次成分鉴定。像谁，不等于复制了谁的冠军数。" : "你的路线对不上任何一位球星原型。论坛没能给你贴一个整齐的标签。";
@@ -1241,6 +1309,7 @@ var __spreadValues = (a, b) => {
         ),
         h("p", { class: "chosen mb" }, mix[0].r.name + "：" + mix[0].r.description)
       ] : null,
+      unlocked ? [h("h2", null, "完整成分榜"), h("ol", { class: "fullMix" }, all.map(({ r, pct }) => h("li", null, h("span", null, r.name), h("b", null, pctText(pct)))))] : h("div", { class: "unlockBox" }, h("p", { class: "small" }, "上面只列了占比最高的几位。想看 " + routes.length + " 位球星各占多少？"), btn("ghost", "unlock", "看一段视频，解锁完整成分榜"), h("p", { class: "small unlockStatus", "aria-live": "polite" })),
       forum(hot, "生涯结算", null, true),
       ranked.length ? [h("h2", null, "论坛翻出来的旧账"), h("div", { class: "resultGrid mb" }, ranked.map((k) => h(
         "div",
@@ -1328,8 +1397,12 @@ var __spreadValues = (a, b) => {
       case "reset":
         picks = [];
         finished = false;
+        unlocked = false;
         save();
         resume();
+        break;
+      case "unlock":
+        unlockFull(b);
         break;
       case "back":
         if (page === "result") {
@@ -1343,6 +1416,7 @@ var __spreadValues = (a, b) => {
         if (!Number.isInteger(selected)) return;
         picks = picks.slice(0, idx);
         picks.push(selected);
+        unlocked = false;
         finished = picks.length === nodes.length;
         save();
         if (finished) page = "result";
