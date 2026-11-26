@@ -2,7 +2,7 @@
 (function(){
  const h=window.h;
  const {nodes,routes,sources}=window.GAME||{}; const app=document.querySelector("#app");
- if(!nodes?.length||!routes?.length){app.textContent="剧本没有加载，请刷新页面再试。";return;}
+ if(!nodes?.length||!routes?.length)return; // 剧本没加载：保留页面里写好的首屏，由页面底部的兜底脚本给出重试入口
 
  // 进度存在本机：关掉页面再打开可以接着玩；读不到或数据不对就从头开始。
  const SAVE_KEY="nzg-career-v1";
@@ -128,7 +128,7 @@
   const flagged=[]; let jamesPicks=0;
   picks.forEach((choice,i)=>{
    const o=nodes[i].options[choice];
-   const tags=[...new Set([...(o?.satire||[]),...(o?.ledger||[])])].filter(k=>Object.hasOwn(sums,k));
+   const tags=[...new Set([...(o?.satire||[]),...(o?.ledger||[])])].filter(k=>Object.prototype.hasOwnProperty.call(sums,k));
    if(tags.length){flagged.push({i,o,tags});tags.forEach(k=>sums[k]++);}
    if(tags.some(k=>JAMES_KEYS.includes(k)))jamesPicks++;
   });
@@ -217,9 +217,10 @@
   }
  });
  draw();
- // 首屏可用（首页已渲染、主图已加载、按钮可点）后再上报就绪；主图加载失败不上报。
- const ready=()=>{if(app.querySelector("button"))window.ShaperPerformance?.markReady?.();};
- const hero=app.querySelector(".heroArt img");
- if(hero){if(hero.complete&&hero.naturalWidth>0)ready();else hero.addEventListener("load",ready,{once:true});}else ready();
+ window.__appBooted=true; // 首屏已经由脚本接管；没有这个标记时，页面底部的兜底脚本会给出重试入口
+ // 首屏可用（首页已渲染、按钮可点、画面已经画出一帧）后上报就绪。主图只是装饰，不等它。
+ const ready=()=>{if(!app.querySelector("button"))return;const go=()=>window.ShaperPerformance?.markReady?.();
+  if(window.requestAnimationFrame)requestAnimationFrame(()=>requestAnimationFrame(go));else go();};
+ ready();
  window.addEventListener("shaper:performance:reset",ready);
 })();

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171714"><meta name="description" content="一场 NBA 生涯分支文字游戏，从选秀夜打到退役。"><title>选秀出道，这次你要活成谁？</title>
+<script type="application/json" id="colorbox-skill-usage">
+{
+  "skills": []
+}
+</script>
+<script type="application/json" id="shaper-repair">
+{
+  "repairTaskIds": [
+    "repair_task_92d2359051d43183a55876c47b3660c2"
+  ]
+}
+</script>
+<style>
+/*__CSS__*/
+</style>
+</head><body>
+<header class="top"><button type="button" class="wordmark" data-home aria-label="回到首页"><span class="ball" aria-hidden="true">◉</span> 这次你要活成谁？</button><span class="edition"><b>V0.6</b></span></header>
+<!-- 首屏内容直接写在页面里：不等任何脚本，页面一到就能看到。脚本启动后会接管这一块。 -->
+<main id="app" aria-live="polite"><section class="hero"><div class="heroText"><div class="kicker">生涯模式 / 名利、篮球与论坛</div><h1><span class="heroLead">选秀出道，</span>这次你要活成谁？</h1><p>同一场球，教练看录像，球迷看比分，评论区看截图。你决定怎么打球，他们决定怎么记住你。</p><div class="actions"><button class="primary" data-act="start">进入选秀夜</button></div></div><figure class="heroArt"><img src="art/arena.webp" alt="球员从昏暗通道走向球场" fetchpriority="high"></figure></section><p class="under" id="bootNote"></p></main>
+<noscript>请启用 JavaScript 后试玩。</noscript>
+<script>
+/*__JS__*/
+</script>
+<script>
+/* 兜底：脚本没能启动时（旧内核不兼容、脚本出错），首屏仍然可见，这里再给一个重试入口，避免按钮点了没反应。 */
+(function () {
+  if (window.__appBooted) return;
+  var app = document.getElementById('app');
+  if (!app) return;
+  var box = document.createElement('div'); box.className = 'bootFail';
+  var p = document.createElement('p'); p.textContent = '游戏没有完全加载出来。可以点下面的按钮重新加载；如果一直不行，请把虎扑 App 升级到最新版再试。';
+  var b = document.createElement('button'); b.className = 'primary'; b.type = 'button'; b.textContent = '重新加载';
+  b.addEventListener('click', function () { window.location.reload(); });
+  box.appendChild(p); box.appendChild(b);
+  var actions = app.querySelector('.actions');
+  if (actions && actions.parentNode) actions.parentNode.replaceChild(box, actions); else app.appendChild(box);
+})();
+</script>
+</body></html>

@@ -1,0 +1,13 @@
+{
+  "name": "ni-zhe-guan-h5",
+  "private": true,
+  "description": "选秀出道，这次你要活成谁？ 源码在 src/，构建产物是 h5/index.html",
+  "scripts": {
+    "build": "node tools/build.js",
+    "test": "node tools/build.js && node tools/smoke-test.js"
+  },
+  "devDependencies": {
+    "acorn": "^8.14.0",
+    "esbuild": "0.25.10"
+  }
+}

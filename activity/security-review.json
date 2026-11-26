@@ -5,9 +5,9 @@
   "summary": "未发现明显风险，发布安全门禁检查通过。",
   "package": {
     "packageId": "",
-    "archiveSha256": "b465133f3e539b30f63577a2c3be884989d4f8d18266aca172ad597e28e6eb3e",
-    "fileCount": 10,
-    "analyzedFileCount": 7,
+    "archiveSha256": "8ad8bd82319adf9920f675c8267c4e9778fbb6903d160ddbd32a06eae63f94b9",
+    "fileCount": 4,
+    "analyzedFileCount": 1,
     "skippedFileCount": 3
   },
   "findings": [],

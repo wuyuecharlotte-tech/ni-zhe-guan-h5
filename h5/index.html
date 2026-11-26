@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171714"><meta name="description" content="一场 NBA 生涯分支文字游戏，从选秀夜打到退役。"><title>选秀出道，这次你要活成谁？</title>
 <script type="application/json" id="colorbox-skill-usage">
 {
   "skills": [
@@ -9,59 +10,1378 @@
     "colorbox-request-bbs-open-post-editor"
   ]
 }
-</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171714"><meta name="description" content="一场 NBA 生涯分支文字游戏，从选秀夜打到最后一场发布会。"><title>选秀出道，这次你要活成谁？</title><link rel="stylesheet" href="style.css"><script>
-/* 平台能力统一入口：顶部安全距离、晒战绩（登录校验 → 上传海报 → 打开发帖编辑器）。 */
-window.PLATFORM = (function () {
+</script>
+<script type="application/json" id="shaper-repair">
+{
+  "repairTaskIds": [
+    "repair_task_92d2359051d43183a55876c47b3660c2"
+  ]
+}
+</script>
+<style>
+:root{color-scheme:dark;--bg:#171714;--panel:#20201b;--line:#454337;--ivory:#f5efdf;--muted:#bdb4a1;--orange:#ff9a53;--lime:#d9ea71;font:16px/1.6 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ivory);margin:0;min-height:100svh}a{color:var(--orange);text-underline-offset:.23em}button{font:inherit}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--lime);outline-offset:4px}button:disabled{opacity:.45;cursor:not-allowed}
+.top,footer{width:min(100% - 2rem,70rem);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}.top{min-height:4.35rem;border-bottom:1px solid var(--line);font-weight:780}.wordmark{color:var(--ivory);text-decoration:none}.ball{color:var(--orange);font-size:1.3em}.edition,footer,.small{color:var(--muted);font-size:.875rem}.edition b{margin-left:.35rem;color:var(--orange);font-variant-numeric:tabular-nums}footer{border-top:1px solid var(--line);padding:1.1rem 0;margin-top:2rem;flex-wrap:wrap}main{width:min(100% - 2rem,70rem);margin:2.2rem auto 0;min-height:66svh}.hero{min-height:min(32rem,70svh);display:grid;grid-template-columns: 1.18fr .82fr;align-items:center;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 78% 48%,#3d2b20 0%,#24211a 42%,#1d1c17 78%);position:relative}.heroText{position:relative;z-index:1;padding:clamp(1.25rem,5vw,4rem);}.court{width:100%;height:auto;opacity:.89;transform:rotate(-11deg) scale(1.15);overflow:visible}.kicker,.tag{font-size:.875rem;letter-spacing:.09em;color:var(--orange);font-weight:790}.hero h1{font-size:clamp(2.8rem,7.5vw,6rem);line-height:1.05;letter-spacing:-.09em;margin:.7rem 0 1rem;white-space:nowrap}.hero p{max-width:27rem;color:var(--muted);margin:.5rem 0 1.4rem}.actions{display:flex;flex-wrap:wrap;gap:.65rem}.primary,.ghost{min-height:2.8rem;padding:.6rem 1.05rem;border:1px solid var(--line);cursor:pointer;font-weight:750;text-align:center;background:#24231d;color:var(--ivory)}.primary{background:var(--orange);border-color:var(--orange);color:#17130d}.primary:hover{background:#ffb47e}.ghost:hover{border-color:var(--orange)}.under{margin:1rem 0;color:var(--muted);font-size:.875rem}
+.play{display:grid;grid-template-columns:minmax(0,1fr) 17rem;gap:1rem;align-items:start}.card,.side{background:var(--panel);border:1px solid var(--line);padding:clamp(1.05rem,3vw,2rem)}.side{padding:1rem}.tags{display:flex;align-items:center;justify-content:space-between;gap:.75rem}.tag{border:1px solid var(--line);padding:.16rem .55rem;letter-spacing:0;color:var(--muted);white-space:nowrap}.tag.fiction{color:var(--lime);border-color:#687239}.tag.history{color:var(--orange);border-color:#925a34}h1,h2,p{overflow-wrap:anywhere}h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.14;margin:.6rem 0 .85rem}h2{font-size:1.18rem;line-height:1.4;margin:.3rem 0 .7rem}.context{color:var(--muted);max-width:38rem;margin:0 0 1.2rem}.choices{display:grid;gap:.55rem}.choice{background:#292820;color:var(--ivory);width:100%;display:flex;align-items:flex-start;gap:.7rem;min-height:3.2rem;padding:.72rem .76rem;border:1px solid #514a37;text-align:left;cursor:pointer}.choice:hover,.choice[aria-pressed=true]{border-color:var(--orange);background:#392b20}.letter{font-size:.875rem;display:inline-grid;place-items:center;min-width:1.7rem;height:1.7rem;border:1px solid #806446;color:var(--orange);font-weight:850;margin-top:.05rem}.feedback{border-left:3px solid var(--orange);background:#2d261d;padding:.8rem 1rem;margin-top:1rem}.feedback p{margin:.25rem 0}.forum{color:var(--orange)}.controls{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:1rem}.bar{height:.4rem;background:#45503b;margin:.6rem 0 1rem;overflow:hidden}.bar div{height:100%;background:var(--lime);transition:width .2s}.note{padding:.65rem 0;border-top:1px solid var(--line);margin:.4rem 0;color:var(--muted)}.note b{color:var(--ivory)}.side details,.result details{margin-top:.7rem}summary{cursor:pointer;color:var(--orange)}ol,ul{padding-left:1.35rem}.result .resultGrid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.score{border:1px solid var(--line);padding:.8rem}.score b{color:var(--lime)}.score p{margin:.28rem 0}.sources a{display:inline-block;margin:.2rem .8rem .2rem 0}.chosen{color:var(--muted);margin:.1rem 0 0}.mb{margin-bottom:1rem}.sectionEnd{margin-top:1.25rem}
+@media(max-width:760px){.play{grid-template-columns:1fr}.side{grid-row:2}.hero{grid-template-columns:1fr;min-height:30rem}.heroText{padding-bottom:2rem}.court{position:absolute;width:71%;right:-20%;bottom:-10%;opacity:.38;transform:rotate(-14deg)}main{margin-top:1rem}.hero h1{font-size:clamp(2.65rem,11vw,5.25rem)}}
+@media(max-width:470px){.top,main,footer{width:calc(100% - 1.3rem)}.result .resultGrid{grid-template-columns:1fr}.edition{white-space:nowrap}.hero p{max-width:21rem}.controls .primary,.controls .ghost{padding:.48rem .64rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:420px){.hero h1{white-space:normal;letter-spacing:-.055em;font-size:clamp(2.2rem,10.2vw,3.1rem)}}
+
+/* Warm arena illustrations; the forum looks like a separate basketball board. */
+body{padding-bottom:1.7rem}
+.hero{display:flex;align-items:center;isolation:isolate;min-height:clamp(27rem,54vw,36rem);background:#211c16}
+.hero::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:-1;background:linear-gradient(90deg,#171714 1%,#171714f6 25%,#171714c9 46%,#17171436 77%,transparent)}
+.heroArt{position:absolute;top:0;right:0;bottom:0;left:0;margin:0;z-index:-2}.heroArt img{width:100%;height:100%;object-fit:cover;object-position:center 56%;display:block}
+.heroText{max-width:38rem}.hero h1{text-shadow:0 3px 30px #120d09}.hero p{color:#e0d7c6}.sceneArt{margin:1rem -.35rem -.35rem;overflow:hidden;aspect-ratio:4/3;border:1px solid #68523f;background:#2d241b}.sceneArt img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}.mobileArt{display:none}
+.forumThread{color:#332318;background:#f6eddf;border:1px solid #9e805c;border-radius:.38rem;margin:1rem 0 .8rem;overflow:hidden;color-scheme:light}
+.forumHead{display:grid;grid-template-columns:auto 1fr auto;gap:.55rem;align-items:start;background:#ecd9bf;color:#432515;padding:.75rem .85rem;font-weight:780;list-style:none}
+.forumHead:hover{background:#f0ddc1}.forumHead::-webkit-details-marker{display:none}.forumHead::after{content:'＋';color:#853818;font-size:1.1rem;line-height:1.55}.forumThread[open]>.forumHead::after{content:'−'}
+.forumBadge{display:inline-block;align-self:start;background:#84381f;color:#fff8e9;font-size:.77rem;padding:.145rem .4rem;border-radius:.2rem;white-space:nowrap;margin-top:.06rem}
+.forumMeta{font-size:.79rem;color:#76513a;padding:.4rem .85rem;border-bottom:1px solid #e0c7ab}
+.forumFloor{position:relative;margin:0 .85rem;padding:.7rem 0 .72rem .5rem;border-bottom:1px solid #e1cdb6;font-size:1rem;line-height:1.52}
+.forumFloor b{color:#784324;font-size:.84rem;display:inline-block}.forumFloor p{margin:.18rem 0 0}.forumFloor:last-child{border:0}.forumReply{padding-left:1.5rem}.forumQuote{margin:.25rem 0 .15rem;border-left:2px solid #c59b77;padding:.15rem .45rem;color:#654832;background:#eee1ce;font-size:.84rem}
+.forumReplyCount{display:inline-block;font-size:.77rem;color:#78543a;font-weight:650;white-space:nowrap}
+@media(max-width:760px){
+ .hero{min-height:29rem;align-items:flex-end}.heroArt img{object-position:65% 38%}
+ .hero::after{background:linear-gradient(0deg,#171714 4%,#171714ef 27%,#17171495 57%,#17171425 94%)}
+ .heroText{padding-top:9.8rem}.sceneArt{display:none}.mobileArt{display:block;margin:-.1rem 0 1rem;aspect-ratio:3.3;background:#2d241b;border:1px solid #68523f;overflow:hidden}.mobileArt img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%}
+}
+@media(max-width:430px){.forumHead{gap:.4rem;padding:.65rem .6rem}.forumFloor{margin:0 .62rem}.heroArt img{object-position:64% 42%}}
+
+.wordmark{background:none;border:0;padding:0;font:inherit;font-weight:780;cursor:pointer}
+body{padding-top:max(env(safe-area-inset-top,0px),var(--host-top,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
+.sources{padding-left:1.1rem}.sources li{margin:.15rem 0}
+.posterModal{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;background:rgba(10,10,8,.82);display:grid;place-items:center;padding:max(1rem,var(--host-top,0px)) 1rem 1rem;overflow:auto}.posterBox{width:min(100%,26rem);background:var(--panel);border:1px solid var(--line);padding:1rem}.posterBox img{display:block;width:100%;height:auto;border:1px solid var(--line)}.posterTip{margin:.7rem 0}.posterActions{justify-content:flex-end}
+.mix{display:grid;gap:.7rem;margin:.2rem 0 .6rem}.mixRow{border:1px solid var(--line);padding:.7rem .8rem}.mixHead{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem}.mixHead b{color:var(--lime)}.mixHead .mixOther{color:var(--muted)}.mixPct{color:var(--orange);font-weight:850;font-size:1.25rem;font-variant-numeric:tabular-nums}.mixBar{height:.45rem;background:#3a392f;margin:.4rem 0 .3rem;overflow:hidden}.mixBar div{height:100%;background:linear-gradient(90deg,#ffc94d,var(--orange))}
+.hero h1{white-space:normal;font-size:clamp(2.1rem,6.2vw,4.6rem);letter-spacing:-.05em;line-height:1.12}.heroLead{display:block;font-size:.5em;letter-spacing:0;color:var(--orange);margin-bottom:.25em}
+@media(max-width:700px){.hero h1{font-size:clamp(1.9rem,9vw,2.8rem)}}
+.bootFail{border:1px solid var(--orange);padding:.8rem 1rem;margin:1rem 0;color:var(--ivory)}.bootFail button{margin-top:.6rem}
+</style>
+</head><body>
+<header class="top"><button type="button" class="wordmark" data-home aria-label="回到首页"><span class="ball" aria-hidden="true">◉</span> 这次你要活成谁？</button><span class="edition"><b>V0.6</b></span></header>
+<!-- 首屏内容直接写在页面里：不等任何脚本，页面一到就能看到。脚本启动后会接管这一块。 -->
+<main id="app" aria-live="polite"><section class="hero"><div class="heroText"><div class="kicker">生涯模式 / 名利、篮球与论坛</div><h1><span class="heroLead">选秀出道，</span>这次你要活成谁？</h1><p>同一场球，教练看录像，球迷看比分，评论区看截图。你决定怎么打球，他们决定怎么记住你。</p><div class="actions"><button class="primary" data-act="start">进入选秀夜</button></div></div><figure class="heroArt"><img src="art/arena.webp" alt="球员从昏暗通道走向球场" fetchpriority="high"></figure></section><p class="under" id="bootNote"></p></main>
+<noscript>请启用 JavaScript 后试玩。</noscript>
+<script>
+/* ---- polyfill.js ---- */
+(function() {
+  if (!Array.prototype.flat) {
+    Object.defineProperty(Array.prototype, "flat", { configurable: true, writable: true, value: function(depth) {
+      var d = depth === void 0 ? 1 : Number(depth) || 0;
+      var out = [];
+      (function walk(list, level) {
+        for (var i = 0; i < list.length; i++) {
+          if (!(i in list)) continue;
+          if (Array.isArray(list[i]) && level > 0) walk(list[i], level - 1);
+          else out.push(list[i]);
+        }
+      })(this, d);
+      return out;
+    } });
+  }
+  if (!Array.prototype.at) {
+    Object.defineProperty(Array.prototype, "at", { configurable: true, writable: true, value: function(n) {
+      var i = Math.trunc(n) || 0;
+      if (i < 0) i += this.length;
+      return i < 0 || i >= this.length ? void 0 : this[i];
+    } });
+  }
+  if (!Object.fromEntries) {
+    Object.fromEntries = function(pairs) {
+      var o = {};
+      Array.from(pairs).forEach(function(p) {
+        o[p[0]] = p[1];
+      });
+      return o;
+    };
+  }
+  var protos = [window.Element && Element.prototype, window.Document && Document.prototype, window.DocumentFragment && DocumentFragment.prototype];
+  protos.forEach(function(proto) {
+    if (!proto) return;
+    if (!proto.append) {
+      proto.append = function() {
+        for (var i = 0; i < arguments.length; i++) {
+          var c = arguments[i];
+          this.appendChild(c instanceof Node ? c : document.createTextNode(String(c)));
+        }
+      };
+    }
+    if (!proto.replaceChildren) {
+      proto.replaceChildren = function() {
+        while (this.lastChild) this.removeChild(this.lastChild);
+        this.append.apply(this, arguments);
+      };
+    }
+  });
+  if (window.Element && !Element.prototype.closest) {
+    Element.prototype.closest = function(sel) {
+      var el = this, match = Element.prototype.matches || Element.prototype.webkitMatchesSelector;
+      while (el && el.nodeType === 1) {
+        if (match.call(el, sel)) return el;
+        el = el.parentElement;
+      }
+      return null;
+    };
+  }
+})();
+
+/* ---- platform.js ---- */
+window.PLATFORM = (function() {
   var safeTopApplied = false;
   function applySafeTop() {
     if (safeTopApplied) return;
     var px = 0;
     try {
-      if (window.ColorboxAI && typeof window.ColorboxAI.getFullscreenSafeTop === 'function') px = Number(window.ColorboxAI.getFullscreenSafeTop()) || 0;
-    } catch (e) { px = 0; }
-    if (px > 0) { document.documentElement.style.setProperty('--host-top', Math.round(px) + 'px'); safeTopApplied = true; }
+      if (window.ColorboxAI && typeof window.ColorboxAI.getFullscreenSafeTop === "function") px = Number(window.ColorboxAI.getFullscreenSafeTop()) || 0;
+    } catch (e) {
+      px = 0;
+    }
+    if (px > 0) {
+      document.documentElement.style.setProperty("--host-top", Math.round(px) + "px");
+      safeTopApplied = true;
+    }
   }
   var sharing = false;
-  // 返回 {ok, msg}；onStage 汇报进度：checking / uploading / opening
   async function share(opts) {
-    if (sharing) return {ok: false, busy: true, msg: '正在处理上一张海报，稍等一下。'};
+    if (sharing) return { ok: false, busy: true, msg: "正在处理上一张海报，稍等一下。" };
     var C = window.ColorboxAI;
-    if (!C || !C.auth || !C.oss || !C.request || !C.request.bbs) return {ok: false, msg: '请在虎扑 App 内打开这个游戏，再来晒战绩。'};
+    if (!C || !C.auth || !C.oss || !C.request || !C.request.bbs) return { ok: false, msg: "请在虎扑 App 内打开这个游戏，再来晒战绩。" };
     sharing = true;
-    var stage = opts.onStage || function () {};
+    var stage = opts.onStage || function() {
+    };
     try {
-      stage('checking');
+      stage("checking");
       var me = await window.ColorboxAI.auth.getUserInfo();
-      if (!me || me.code !== 200) return {ok: false, msg: (me && me.message) || '没能确认登录状态，稍后再试。'};
-      if (!me.data || me.data.islogin !== 1) return {ok: false, msg: '登录虎扑后才能晒战绩，先去登录吧。'};
-      stage('uploading');
+      if (!me || me.code !== 200) return { ok: false, msg: me && me.message || "没能确认登录状态，稍后再试。" };
+      if (!me.data || me.data.islogin !== 1) return { ok: false, msg: "登录虎扑后才能晒战绩，先去登录吧。" };
+      stage("uploading");
       var up;
-      try { up = await window.ColorboxAI.oss.uploadFile({file: opts.blob, filename: 'career-poster-' + Date.now() + '.png'}); }
-      catch (e) { return {ok: false, msg: '海报上传失败' + (e && e.message ? '：' + e.message : '') + '，稍后再点一次。'}; }
-      var imageUrl = '';
-      try { var u = new URL(up && up.downloadUrl); if (u.protocol === 'https:' && u.hostname) imageUrl = u.href; } catch (e) {}
-      if (!imageUrl) return {ok: false, msg: '海报上传失败，稍后再点一次。'};
-      stage('opening');
-      var params = {title: opts.title, content: opts.content, imageUrl: imageUrl};
+      try {
+        up = await window.ColorboxAI.oss.uploadFile({ file: opts.blob, filename: "career-poster-" + Date.now() + ".png" });
+      } catch (e) {
+        return { ok: false, msg: "海报上传失败" + (e && e.message ? "：" + e.message : "") + "，稍后再点一次。" };
+      }
+      var imageUrl = "";
+      try {
+        var u = new URL(up && up.downloadUrl);
+        if (u.protocol === "https:" && u.hostname) imageUrl = u.href;
+      } catch (e) {
+      }
+      if (!imageUrl) return { ok: false, msg: "海报上传失败，稍后再点一次。" };
+      stage("opening");
+      var params = { title: opts.title, content: opts.content, imageUrl };
       var bbs = null;
-      try { bbs = await window.ColorboxAI.bbsConfig.get(); } catch (e) { bbs = null; }
-      if (bbs && typeof bbs.bbsTagId === 'string' && bbs.bbsTagId.trim() !== '') {
-        params.topicId = bbs.bbsTopicId; params.tagId = bbs.bbsTagId; params.topicName = bbs.bbsTopicName; params.tagName = bbs.bbsTagName;
+      try {
+        bbs = await window.ColorboxAI.bbsConfig.get();
+      } catch (e) {
+        bbs = null;
+      }
+      if (bbs && typeof bbs.bbsTagId === "string" && bbs.bbsTagId.trim() !== "") {
+        params.topicId = bbs.bbsTopicId;
+        params.tagId = bbs.bbsTagId;
+        params.topicName = bbs.bbsTopicName;
+        params.tagName = bbs.bbsTagName;
       }
       var res = await window.ColorboxAI.request.bbs.openPostEditor(params);
-      if (!res || res.code !== 200) return {ok: false, msg: (res && res.message) || '发帖编辑器没打开，稍后再点一次。'};
-      return {ok: true, msg: '发帖编辑器已打开，确认后就能发出。'};
+      if (!res || res.code !== 200) return { ok: false, msg: res && res.message || "发帖编辑器没打开，稍后再点一次。" };
+      return { ok: true, msg: "发帖编辑器已打开，确认后就能发出。" };
     } catch (e) {
-      return {ok: false, msg: '晒战绩没成功，稍后再点一次。'};
-    } finally { sharing = false; }
+      return { ok: false, msg: "晒战绩没成功，稍后再点一次。" };
+    } finally {
+      sharing = false;
+    }
   }
   applySafeTop();
-  return {applySafeTop: applySafeTop, share: share};
+  return { applySafeTop, share };
+})();
+
+/* ---- dom.js ---- */
+window.h = (tag, props, ...kids) => {
+  const el = document.createElement(tag);
+  if (props) for (const [k, v] of Object.entries(props)) {
+    if (v === null || v === void 0 || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "width") el.style.width = v;
+    else el.setAttribute(k, v === true ? "" : String(v));
+  }
+  for (const c of kids.flat(Infinity)) {
+    if (c === null || c === void 0 || c === false || c === "") continue;
+    el.append(c instanceof Node ? c : String(c));
+  }
+  return el;
+};
+
+/* ---- data.js ---- */
+window.GAME = (() => {
+  const n = (phase, title, context, james, label, opts) => ({ phase, title, context, james, label, options: opts.map(([text, consequence, forum]) => ({ text, consequence, forum })) });
+  const nodes = [
+    n("01 / 入场", "还没打职业，转播商先找上门了", "球探说现在就能上桌，大学教练说再练两年才不容易被拆穿。两边都等你答复。", 1, "历史情境", [
+      ["先打大学，跟实力接近的人打硬仗。", "你能在进联盟前练好一项拿手活，但得晚几年签大合同。", "《先看看疯三，别急着发状元预定》"],
+      ["趁行情最高直接参选，大学那一关免了。", "你省下几年，也没了新手保护期。常规赛第一场还没打，转播方先给你留了退役专题。", "《粉丝：天选之子。黑子：先让天选之子打一个回合。》"],
+      ["先在海外成人联赛挣分钟，再决定什么时候赴美。", "球探可能低估你，但你比同龄人更早遇到成年对抗。", "《赢了欧洲冠军？那还是先看看夏联》"],
+      ["从没人盯着的小联赛开始，能上场就行。", "你更容易拿到实战时间，也更难让球探注意到你。", "《这球员连集锦剪辑师都还没签》"]
+    ]),
+    n("02 / 定位", "教练问你：进攻交给谁发动？", "训练只来得及抓一项主业。你不必什么都干，但教练要知道，关键回合给你什么任务。", 2, "史实取材", [
+      ["用长投拉开防守，再绕掩护跑出下一次机会。", "投不进时，你仍能把防守人拉走；队友却得练会看你跑。", "《还没过中线，对面教练已经站起来了》"],
+      ["从篮下做起，用护框、篮板和掩护换信任。", "上场下场的防守差距很明显，赛后集锦却只有你最后那次盖帽。", "《数据怎么才8分？你看过比赛没有》"],
+      ["篮板接到就由我推反击。要么我打到篮下，要么你们去空位等球。", "主教练省了一个控卫，你多了所有球权争论。扣篮是你的，传出空位也是你的，空位投丢当然不算你的。", "《粉丝：三项都上双。黑子：我给底角那位算了一个站立两双。》"],
+      ["把中距离和背身做成绝活，最后一球我来打。", "阵地战有个稳定出口；代价是全场都知道你最后要去哪里。", "《大家都知道他要投，还是得起跳》"]
+    ]),
+    n("03 / 首队", "你打出了名堂，球队却还没出成绩", "第一支球队信任你，阵容也还有洞。续约谈判之前，你先想清楚自己要承担什么。", 3, "史实取材", [
+      ["先不走，接下常规赛到季后赛的球权。补强的事，夏天再聊。", "票房和战术板全是你的。等到总决赛，才发现对手的战术板画了五个人。", "《赢了叫单核，输了开始数替补里有没有全明星。》"],
+      ["跟队里老核心打双核，先学他最稳定的那套。", "少拿几年个人数据，换一个教你赢球的人。", "《谁是老大先搁一搁，录像课他俩都到得最早》"],
+      ["首发还是第六人不重要，我只要关键时刻能上。", "你未必第一个被介绍，却可能最后一个离场。", "《第六人？请问第四节为什么又是他》"],
+      ["让管理层把阵容往我擅长的打法改，先保证数据。", "阵容照着你的习惯调了，你的数据一路走高。球队的战绩，还得再等等。", "《粉丝：核心就该有话语权。黑子：阵容是为赢球配的，还是为数据配的？》"]
+    ]),
+    n("04 / 转会", "那个夏天，你终于能自己选球队", "旧队给你承诺，新队给你阵容，电视台给你时段。今天你能自己选。", 3, "史实取材", [
+      ["续约。只要球队真愿意围绕我补强，我继续等。", "你保住了主场信任，但补强成不成不全由你决定。", "《忠诚是美德，顺便问一下替补中锋买了吗》"],
+      ["选择打法成熟的冠军级强队，直接融入现成体系。", "你马上有争冠队友，也得接受每个冠军都有人追问你加了什么。", "《打不过就……打扰了，我来学习体系》"],
+      ["球队若交易我，就去新队把位置打出来，不开发布会。", "你的去向不全由自己决定，却能决定到了之后把什么打给大家看。", "《本人还没更新签名，双方球迷已经对完账》"],
+      ["拿下电视时段，现场宣布加盟一支能同时摆上三位球星的队。", "争冠赔率涨了，旧主场的欢呼没跟过去。你原来只欠一座城冠军，现在全国都在给你数。", "《粉丝：球员终于能选老板。黑子：第一次看自由球员自带广告位。》"]
+    ]),
+    n("05 / 败局", "最想赢的一轮，你偏偏打砸了", "你输在对手押中你的习惯。录像开着，训练馆也有空；选一个最值得改的。", 1, "史实取材", [
+      ["把投射范围和无球路线练出来，让对方夹你也吃亏。", "你少拿球也能制造机会，但得说服全队改掉站桩的习惯。", "《三分线后面还能站人？举报几何老师》"],
+      ["假期找老师练背身。下次碰见比我矮的，别再在三分线外运到最后。", "你总算能在低位拆错位。昨晚批评你的人不必道歉，只需要换一个角度暂停录像。", "《去年：他不会背打。今年：让他背打是为了消耗他。》"],
+      ["把防守做成底牌，主动接对面最难防的那个人。", "有些夜晚你不会是得分王，但你的球队更不容易被打散。", "《这人进攻只拿十四分，对面核心拿了十一分》"],
+      ["靠传球拆包夹，给更多队友安排能得分的回合。", "你的得分可能没那么炸，但对手开始为每一次夹击付账。", "《又传了？等等，那边怎么没人》"]
+    ]),
+    n("06 / 归属", "冠军到手，电话又从老地方打来", "你能在熟悉的冠军阵容多待几年，也有旧东家想把你请回去。离开时的账，到现在还没算完。", 2, "史实取材", [
+      ["继续留在现在这队，把冠军班底再用几年。", "最熟的体系仍然好用，可合同、伤病和年龄不会停下来等你。", "《三连冠规划书请先抄送球队薪资部门》"],
+      ["到愿意给我完整战术权的地方，重建一套进攻。", "你带走的是主导权，不是旧队的化学反应。", "《教练说要五个人打球，他说当然，我给他们传》"],
+      ["拿着冠军履历回老东家，这次谈角色和补强，不只谈感情。", "球衣还是原来的号码，队友不是原来的队友。球迷想听回来干什么，管理层想知道你要哪种射手。", "《同一账号翻出两条旧帖：一条骂你走，一条骂你怎么才回来。》"],
+      ["留下也不一定要当头牌，帮后辈接班。", "你明白机会如果永远不让出来，接班人永远不会准备好。", "《他说把球给年轻人，年轻人把球又传回来了》"]
+    ]),
+    n("07 / 总决赛", "淘汰边缘：先别写冠军感言", "七场四胜，你们只赢了一场。你想把哪件事先做对？", 0, "历史情境", [
+      ["防守交给队友，我积极下快攻。", "你的快攻得分涨了，镜头里全是你的扣篮。回放再往前倒几秒，队友在后场四个人防五个人。", "《粉丝：快攻就是最好的进攻。黑子：防守回合他人呢？》"],
+      ["把对面的大个拉出禁区，慢慢投掉他们的优势。", "你用空间改变对位，但每次空位没投进都很扎眼。", "《没进叫浪，有进叫时代》"],
+      ["把防守交待清楚，一回合接一回合地熬。", "你不会每晚都高分，但每晚都能为队友守住一些分。", "《这队打球怎么像在往外搬沙袋》"],
+      ["把最强的得分动作再做二十遍，逼他们先变。", "你有清晰的战术选择，也承担对方守住它的后果。", "《最后球给谁？电视机前都能替你报战术》"]
+    ]),
+    n("08 / 再出发", "另一座大城空出了位置", "老东家想留你，豪门有薪资空间，真正的争冠队也在联系。哪一封你先回？", 3, "史实取材", [
+      ["留在老队，续长约，一起承担可能的下滑。", "生涯会跟同一座城市捆在一起；那里也会亲眼看见你变老。", "《大楼还没建好，铜像的位置已经圈上了》"],
+      ["不要城市名气，找能打配合、给我战术自由的队。", "当下的阵容更合拍；人们却未必一下子懂你为什么去。", "《休赛季最佳签约：只有这支队的录像组睡得着》"],
+      ["去冠军班底做一个高质量核心，不再从头搭队。", "赢球比较快，争你贡献大小的人也来得比较快。", "《一小时之前是老化，一小时以后怎么又是大结局》"],
+      ["接受豪门报价。阵容现在不够好，但它愿意为下一位顶级搭档留空间。", "墙上那么多冠军旗，也不能替这套阵容守挡拆。你是去扩写履历，还是去给豪门补课？头条都可以。", "《新加盟发布会：我喜欢这里的传统。弹幕：那先去看看今年的阵容。》"]
+    ]),
+    n("09 / 2020", "领先十二分，教练准备换人", "还有两分钟，你们领先十二分。助教刚举手叫新人过来，技术台告诉你：再一次助攻，你就能拿到今晚的三双。", 1, "虚构推演", [
+      ["留场站弱侧牵制，最后两分钟让搭档练收官。", "对手还不敢放你，你的搭档有机会练下一轮也许真的会用上的一攻。", "《赢十二分还不下去？别问，问就是让队友练直播。》"],
+      ["再给我一个稳妥的回合。打我们最熟的挡拆，内线空了就给他。", "你喂了一记空接，教练下一次死球才换你。技术台刚更新数字，场边已经开始准备庆祝镜头。", "《赛后公关稿：他一直让队友变得更好。楼下：让队友再进一个，我也能这么写。》"],
+      ["暂停留给关键时刻。我再防一回合，让新人等死球上。", "新人多等了几十秒，你把喘不过气的防守回合交代完了。统计表没变。", "《他明明还在防，怎么技术统计没有这一栏？》"],
+      ["按原计划下场。把最后两分钟完整留给新人。", "你最终停在九次助攻，新人第一次自己叫完了一套战术。", "《有人问少一助攻有什么感觉。新人说，多两分钟挺有感觉。》"]
+    ]),
+    n("10 / 晚年", "又一个出局夜，手机没关", "你还打得动，老队缓慢换血，几支新队也在腾位置。", 2, "虚构推演", [
+      ["留队，愿意降球权，把未来留给新人。", "你要接受某些夜晚的主角不再是你，而且不能每次都拿以前压他们。", "《真让了球权以后，有人又嫌他不接管比赛》"],
+      ["不换队，先缩短赛程负担，把健康和季后赛摆前面。", "你有更多恢复时间，但失去了一部分常规赛机会。", "《你说少打，他说这是季后赛篮球；季后赛好像还没开始》"],
+      ["把东边几份报价都摆桌上，去有即战力、还能给我球权的那家。", "你有了新队友和下一次机会，也给旧主场留下一个夏天的讨论。", "《粉丝：老将还有选择。黑子：今年赛季总结最后一页怎么又是登机牌。》"],
+      ["打完这一季就走，别为了凑纪录拖过自己的标准。", "你自己选了终点，也放掉了职业生涯可能再长一点的时间。", "《说好打完一季，可惜下一代票根还没打印》"]
+    ]),
+    n("11 / 历史评价", "主持人把话筒往前推了推", "他问：「你会把自己放在历史第几？」纪念片缺个预告，论坛也缺个续集。", 3, "史实取材", [
+      ["先致敬前辈。不同时代没法放在同一张表里量。", "你拒绝宣布排名，却不会阻止别人继续排行。", "《谁都不得罪的答案，留言区还是打起来了》"],
+      ["别问我。拿比赛、录像和数据去吵。", "你不给热搜做标题，但标题照样会把你填进去。", "《他不谈历史第一，历史第一讨论楼第400页》"],
+      ["我关心球迷记住的那个回合，不想替所有时代投票。", "你把注意力引回球场，但也让采访少了一个争议点。", "《点进来吵架，不小心把录像看完了》"],
+      ["我用那次翻盘来回答：打完那轮，我觉得自己就是最好的。", "你挑了一轮硬仗为自己的排名作证。剪辑保留了“我就是”，那七场比赛得自己找回放。", "《粉丝：他都谦虚这么多年了。黑子：请问这句谦虚是从第几秒开始？》"]
+    ]),
+    n("12 / 谢幕", "还有一个赛季，最后一页怎么写？", "最后一年，你最想守住什么？", 0, "虚构推演", [
+      ["再打一年。还有没有戒指另说，我想跟联盟新一代球星多交几次手。", "你多打一季，也多挨一季审判。赛程公布那天，大家第一件事是翻他和哪几位新星交手。", "《球迷：难得看见两代人同场。数据党：等等，上一代的累计表还没锁。》"],
+      ["最后一年不搬家，把主场球迷当成告别对象。", "你把最后一夜留给一直看你的人。它不需要是个冠军夜。", "《今晚不排历史级别，先看看他最后从哪道门走》"],
+      ["我照常打，能打最后一球就打；赛季完再宣布。", "不做倒计时，很多人可能来不及亲眼告别。", "《怎么没人告诉我今晚是最后一场》"],
+      ["我去带新人，做以前队里最需要却没多少人愿意做的事。", "最后几十场里，人们第一次注意到你怎么教别人打球。", "《这算不算降级？新人说能不能再教一次》"]
+    ])
+  ];
+  ["扩大射程", "低位脚步", "头号防守", "包夹出球"].forEach((skill, i) => nodes[4].options[i].skill = skill);
+  nodes[6].useSkill = true;
+  const satireTraits = [
+    [[], ["mic", "glory"], [], []],
+    [["glory"], [], ["stats"], ["stats", "glory"]],
+    [["stats", "glory"], [], [], ["stats", "mic"]],
+    [[], ["glory", "exit"], [], ["glory", "exit", "mic"]],
+    [["glory"], ["glory"], [], ["stats"]],
+    [[], ["exit", "stats"], ["exit", "glory", "mic"], []],
+    [["glory", "stats"], ["glory"], [], ["stats"]],
+    [[], ["exit"], ["glory", "exit"], ["exit", "glory"]],
+    [["stats"], ["stats", "glory"], [], []],
+    [[], [], ["exit", "glory"], ["mic"]],
+    [[], [], [], ["mic", "glory"]],
+    [["stats", "mic"], [], [], []]
+  ];
+  satireTraits.forEach((row, i) => row.forEach((traits, j) => {
+    if (traits.length) nodes[i].options[j].satire = traits;
+  }));
+  const R = (name, title, description, anchors) => ({ name, title, description, anchors });
+  const routes = [
+    R("勒布朗·詹姆斯", "每一站都要自己选", "高中直升、在首队扛责任、迈阿密与韦德和波什联手、2014回克城，之后去洛杉矶又夺冠，2026年以自由球员身份转往费城。真正让这条路线特殊的，不只是不止一队夺冠，而是他多次选择下一章的写法。", nodes.map((v, i) => [i, v.james])),
+    R("迈克尔·乔丹", "输给同一个对手，也不想换条路", "从北卡到公牛，磨过活塞，赢下两次三连冠。职业中段还离开篮球去打棒球，再回来冲冠。把长期死磕和关键回合的自己解决放在一起，才像这条路。", [[0, 0], [1, 3], [3, 0], [6, 3], [11, 2]]),
+    R("科比·布莱恩特", "从替补席打到最后一投", "高中入行，选秀权转至湖人；从替补到搭档奥尼尔三连冠，后来和加索尔再赢两冠。选择是愿意先学、然后自己接下关键球。", [[0, 1], [1, 3], [2, 1], [7, 0], [11, 1]]),
+    R("蒂姆·邓肯", "先做双塔，再接过球队", "从维克森林大学到马刺，与大卫·罗宾逊组成双塔，后来成为同一支球队的长期支柱。基本功、防守和接班比聚光灯更能解释这条路线。", [[0, 0], [1, 1], [2, 1], [7, 0], [11, 2]]),
+    R("斯蒂芬·库里", "别人换球员，你让人换站位", "戴维森学院走出来的后卫，脚踝反复受伤后仍与勇士续约。远投与无球跑动让对手必须在过去从不防守的地方盯人。", [[0, 0], [1, 0], [3, 0], [4, 0], [8, 3], [11, 1]]),
+    R("德克·诺维茨基", "拿一座城等一个冠军", "从德国赴美，在达拉斯打了21季。把大个子的外投做成标志，2011年带队拿到队史首冠。", [[0, 2], [1, 0], [3, 0], [6, 1], [7, 0], [11, 1]]),
+    R("哈基姆·奥拉朱旺", "脚步赢一半，护框赢另一半", "从尼日利亚走到休斯敦，脚步、低位进攻与护框兼备，带火箭连拿两冠。不是只有手感，还是一项项技术练出来的。", [[0, 0], [1, 1], [4, 1], [6, 3], [8, 2]]),
+    R("魔术师约翰逊", "让五个人跑起来", "大学夺冠后成为状元，在湖人用高大控卫的视野推动快攻，也能在阵容缺人时变换角色。出彩的不是每回合都得分，而是有人一跑他就看见。", [[0, 0], [1, 2], [2, 1], [4, 3], [8, 1], [11, 3]]),
+    R("拉里·伯德", "用投篮开门，用传球进屋", "凯尔特人选中后又留校一年才进入NBA，以投篮、传球和篮板影响比赛，与魔术师形成多年宿敌。", [[0, 0], [1, 0], [4, 3], [6, 3], [7, 0], [10, 0]]),
+    R("比尔·拉塞尔", "让对方少进球，比我多进球重要", "护框、篮板与团队防守奠定凯尔特人王朝；后来还兼任球员和教练。会有人只盯得分，直到他不在场上才看清他的价值。", [[0, 0], [1, 1], [4, 2], [6, 2], [8, 2], [11, 3]]),
+    R("威尔特·张伯伦", "得分纪录之外还能做什么", "早期得分数据空前；后来在不同体系加重传球、篮板和防守职责，并赢下冠军。把角色变得更多样，不代表前半生白打。", [[0, 0], [1, 3], [4, 3], [6, 0], [7, 2], [8, 2]]),
+    R("沙奎尔·奥尼尔", "把比赛拖到篮筐底下", "在奥兰多打出统治力，去湖人拿三连冠，之后在迈阿密再夺冠。内线把对手挤得变形，外线搭档也得跟得上。", [[0, 0], [1, 1], [3, 2], [4, 1], [7, 3], [8, 0]]),
+    R("凯文·加内特", "把十几年的硬仗带进新更衣室", "高中进联盟，在森林狼扛攻防，2007年被交易到凯尔特人，与皮尔斯、雷·阿伦合力夺冠。关键不是主动宣布转会，而是换环境后愿意调整。", [[0, 1], [1, 1], [2, 0], [3, 2], [4, 2], [6, 2]]),
+    R("阿伦·艾弗森", "一米八也能扛着一队冲总决赛", "小个后卫靠突破和得分在费城打成MVP，带队进总决赛。无冠不是失败结局，这条路的影响力不是冠军数能概括的。", [[0, 0], [1, 3], [2, 0], [6, 3], [8, 0], [10, 1]]),
+    R("史蒂夫·纳什", "真正合拍的体系来得晚", "首轮中段入行，先在达拉斯站稳，再回菲尼克斯用速度和传球推动进攻，连拿两届MVP。没有总冠军，也可以改变别人的打球方式。", [[0, 0], [1, 2], [4, 3], [5, 1], [7, 1], [8, 3]]),
+    R("凯文·杜兰特", "让成熟体系多一把破局的刀", "从雷霆头牌到以自由球员身份加盟已经成熟的勇士，在那里连拿两次总决赛MVP。跟詹姆斯迈阿密线的区别，是加入一个已有完整打法的强队。", [[0, 0], [1, 3], [3, 1], [6, 3], [7, 2], [8, 0]]),
+    R("科怀·伦纳德", "防守进门，得分收尾", "防守起家，在马刺赢过冠军；2018年被交易到猛龙，随后夺冠。球队变了，他仍能用一对一攻防立住。", [[0, 0], [1, 1], [3, 2], [4, 2], [6, 3], [9, 1]]),
+    R("扬尼斯·阿德托昆博", "先把自己长成球队的答案", "从希腊低级别联赛走进NBA，第15顺位。身体和比赛能力都慢慢成熟，续约留在密尔沃基后以攻防转换与冲框带队夺冠。", [[0, 3], [1, 2], [2, 0], [3, 0], [6, 0], [7, 0]]),
+    R("尼古拉·约基奇", "中锋传球，把其他人串起来", "来自塞尔维亚的第41顺位。让球从中锋手里运转，并带丹佛拿下队史首冠。球探看漏了他，但回合不会。", [[0, 2], [1, 2], [4, 3], [7, 0], [8, 3], [10, 1]]),
+    R("马努·吉诺比利", "第六个进场，最后一个下场", "先在欧洲成名，低顺位进入NBA，接受第六人也能在马刺拿四冠；代表阿根廷还赢得奥运金牌。角色不是身价标签。", [[0, 2], [2, 2], [4, 3], [5, 3], [8, 2], [11, 3]])
+  ];
+  const sources = [
+    { text: "NBA Archive 75：历史球员档案", site: "NBA 官网" },
+    { text: "NBA：詹姆斯生涯回顾（骑士、热火、湖人）", site: "NBA 官网" },
+    { text: "NBA：2010年代历史时刻（决定、回归及2016总决赛）", site: "NBA 官网" },
+    { text: "NBA：湖人正式签下詹姆斯", site: "NBA 官网" },
+    { text: "NBA：詹姆斯选择费城的自由市场经过", site: "NBA 官网" },
+    { text: "NBA：詹姆斯谈2016夺冠与自己的历史评价", site: "NBA 官网" },
+    { text: "NBA：勇士王朝时间线（库里脚踝与续约）", site: "NBA 官网" },
+    { text: "NBA：加内特被交易到凯尔特人", site: "NBA 官网" },
+    { text: "NBA：历年次轮代表，约基奇第41顺位", site: "NBA 官网" },
+    { text: "NBA/雄鹿：扬尼斯第15顺位", site: "NBA 官网" },
+    { text: "名人堂：诺维茨基", site: "奈史密斯篮球名人堂官网" },
+    { text: "名人堂：纳什", site: "奈史密斯篮球名人堂官网" },
+    { text: "名人堂：吉诺比利", site: "奈史密斯篮球名人堂官网" }
+  ];
+  const rel = (phase, title, context, james, payoff, opts) => {
+    const node = n(phase, title, context, james, "虚构推演", opts);
+    node.relationship = true;
+    if (payoff) node.relationshipPayoff = true;
+    opts.forEach((row, i) => {
+      var _a;
+      node.options[i].trust = row[3];
+      if ((_a = row[4]) == null ? void 0 : _a.length) node.options[i].satire = row[4];
+    });
+    return node;
+  };
+  const credit = rel("采访 / 归功", "绝杀进了，记者却来找你", "你拿了全队最高分，那位年轻队友投进制胜球。镜头追着你的数据，没拍到他还在后面等。你怎么开口？", 0, false, [
+    ["我打了四十多分钟，当然有资格先说说我做了什么。", "你的贡献被说得很清楚，他的镜头得等下一家媒体。", "《正片叫绝杀，采访怎么从第一节讲起了？》", -1, ["stats", "mic"]],
+    ["先把麦给他。你们看到的是分数，我看见的是他敢投那一球。", "你把最抢手的采访机会递出去。他终于能自己讲那个回合。", "《粉丝：真给队友露脸。黑子：导播扫回来的时候他还举着麦呢。》", 2, ["mic"]],
+    ["从掩护到最后出手都回放一下，别把任何一个人剪没了。", "队友发现你记得他的球，也记得别人怎么把他送到空位。", "《导播：我只有十五秒。球队：那就从第十四秒倒着播。》", 1, []],
+    ["把最后一球夸够，再解释那球为什么是我设计让他投的。", "你也肯定了他的胆量，不过他听完有点拿不准谁该领奖。", "《投进是他的，射程好像是发布会给批的。》", 0, ["mic", "glory"]]
+  ]);
+  const blame = rel("采访 / 失误", "输球之后，你可以说出他的名字", "另一场比赛，还是那个年轻队友。他误判了最后几秒，白白丢掉一次出手机会，你们加时告负。记者追问他当时在想什么。", 3, false, [
+    ["他犯错了，而且这种错在这个级别不能有。", "镜头有了清楚的答案。更衣室里，他以后也会记得谁先开了口。", "《今晚赛后发布会的出手选择，倒是非常果断。》", -2, ["mic"]],
+    ["我就在旁边，应该更早喊。明天我和他一起把这段拆开练。", "你接了自己的那部分责任，也约他复盘，不假装那球没丢。", "《今天两个人背锅，明天两个人练暂停。》", 2, []],
+    ["我不知道他那一刻看到了什么。但这场不是他一个人输的，下场我还会给他球。", "你不替他编答案，也没借这次采访把他赶下末节名单。", "《黑子：嫌弃写脸上了。粉丝：至少下场还敢给。》", 2, []],
+    ["这得问教练怎么布置的。我只知道我这一场打到了最后。", "你避开了直接指名，却让全队听出责任不会跟你的技术统计并排。", "《首发名单五个人，赛后简历只有一页。》", -1, ["stats", "mic"]]
+  ]);
+  const succession = rel("采访 / 接班", "今晚最后一攻，教练先看了他", "几年过去，他已经能自己组织全队。记者问，下场如果也是最后一攻，你愿不愿意从他手里接球，而不是从你手里发起？", 0, true, [
+    ["让他来发动。我知道怎么跑到他找得到的位置；这支队的未来确实是他。", "你公开承认他的主导权，还给出一个在球场上能兑现的承诺。", "《两人都说没问题，评论区代替他们产生了问题。》", 2, ["mic"]],
+    ["他先打，但是决定比赛的最后一球得我点头。", "你给了一部分空间，却保留随时收回的权力。", "《新人已升核心，权限正在等待管理员批准。》", -1, ["glory"]],
+    ["有些晚上他就是队里最好的那个人。谁有好机会谁投，不用先看名字。", "你给全队一个战术原则，但他还不知道遇到争议谁先说了算。", "《记者问谁接班，教练：底角有个空位。》", 1, []],
+    ["我们都能赢球。非要争谁带队，那我看看还有没有别的更衣室。", "你保住了自己选队的权利，他也开始准备没有你的体系。", "《交接仪式有两个麦克风和一张机票。》", -2, ["exit", "mic"]]
+  ]);
+  void succession;
+  const q = (key, phase, title, context, james, opts) => {
+    const node = n(phase, title, context, james, "虚构推演", opts);
+    node.key = key;
+    node.added = true;
+    opts.forEach((row, i) => {
+      var _a, _b;
+      if ((_a = row[3]) == null ? void 0 : _a.length) node.options[i].satire = row[3];
+      if ((_b = row[4]) == null ? void 0 : _b.length) node.options[i].ledger = row[4];
+      node.options[i].stars = row[5] || [];
+    });
+    return node;
+  };
+  const garbage = q("garbage", "垃圾时间", "领先二十分，还剩最后十秒", "比赛只剩最后 10 秒，你的球队已经领先 20 分。球在你手里，对面已经不防了。", 1, [
+    ["运球到比赛结束。", "你把球运过半场，等终场哨响。对面主教练走过来，跟你握了握手。", "《垃圾时间不出手，这规矩现在还有人守》", [], ["nice"], ["邓肯", "诺维茨基", "纳什"]],
+    ["争分夺秒，铁血上篮。", "你冲到篮下把球放进。技术统计多了两分，对面替补席有人站了起来。", "《粉丝：比赛没结束就要打完。黑子：领先二十分还刷这两分？》", ["stats", "glory"], [], []],
+    ["把球交给刚上场的新人，让他投生涯第一球。", "新人接球愣了一下，还是出手了。球进没进不重要，他这辈子都记得这次出手是谁给的。", "《垃圾时间最暖的一次传球》", [], ["mentor"], ["吉诺比利", "拉塞尔"]],
+    ["后撤一步，投个超远三分。观众是花了钱的。", "球在空中的时候全场都站起来了。进了是名场面，没进就是赛后被问的第一个问题。", "《领先二十分还投超远三分，是表演还是不尊重？》", [], ["range"], ["库里"]]
+  ]);
+  const celebrate = q("celebrate", "庆祝", "四十分加三双，全场都在喊你的名字", "球队赢了，你拿下 40+ 三双。场边球迷冲着你喊，镜头也推了过来。用一个动作回应他们。", 1, [
+    ["微笑致意。", "你朝看台挥了挥手就往通道走。明天的头条只好用比赛照片。", "《四十分三双，庆祝动作：挥手》", [], ["quiet"], ["邓肯", "诺维茨基", "伦纳德"]],
+    ["戴上王冠。", "你双手在头顶比了个王冠。球迷的手机全举了起来，对面球迷也记住了这个动作。", "《粉丝：实至名归。黑子：王冠是自己给自己戴的？》", ["glory", "mic"], [], []],
+    ["耸耸肩，摊开手。", "你朝技术台耸了耸肩，意思是：我也不知道今晚怎么这么准。这个镜头会被重播很多年。", "《这个耸肩，有内味了》", [], ["solo"], ["乔丹"]],
+    ["双手合十贴在脸边，比个「晚安」。", "你告诉全场：比赛结束了，可以睡了。客场球迷今晚大概睡不着。", "《晚安手势一出，评论区比比赛还热闹》", [], ["range"], ["库里"]]
+  ]);
+  const milestone = q("milestone", "里程碑", "输了球，里程碑却到了", "这场比赛输了，但你的生涯总数据来到了 20000 分、5000 篮板、5000 助攻。赛后记者问你怎么看这个里程碑。", 1, [
+    ["我不在乎数据，我只想拿下这该死的比赛。", "这句话被剪成了十秒短视频。里程碑的海报，球队官方账号晚了一天才发。", "《输球夜不谈数据，这味儿对了》", [], ["solo"], ["科比", "乔丹", "加内特", "艾弗森"]],
+    ["这是一项伟大的工程。", "你把这些年的积累讲得很完整。记者没来得及问今晚为什么输。", "《粉丝：历史级里程碑。黑子：输了球先聊工程进度？》", ["stats", "mic"], [], []],
+    ["这得谢谢队友。没有他们接球、挡人，这些数字一个都凑不出来。", "更衣室里有人把这段采访转进了群。输球夜的气氛松了一点。", "《里程碑夜，他先报了一串队友的名字》", [], ["nice"], ["邓肯", "魔术师", "纳什", "吉诺比利"]],
+    ["是吗？我都不知道。明天几点训练？", "记者愣住了，你是真的在问。球队公关在旁边小声说：九点。", "《全联盟都知道他的里程碑，除了他自己》", [], ["quiet"], ["约基奇", "伦纳德"]]
+  ]);
+  const book = q("book", "读书", "记者问起你最近在读的那本书", "赛前你捧着书走进球馆的照片上了热搜。赛后采访，记者请你评价一下书里的主角。", 1, [
+    ["他与困难斗争的过程激励了我。", "你顺手讲了书里的一个细节。记者点点头，下一个问题回到了比赛。", "《真看了，还能讲出第三章》", [], ["nice"], ["杜兰特"]],
+    ["他是一个，怎么说呢，很聪明的人。", "全场安静了两秒。这段采访的播放量，比今晚的比赛集锦还高。", "《粉丝：言简意赅。黑子：这本书到底翻到第几页了？》", ["glory", "mic"], [], []],
+    ["我最近没看书，看的都是下一个对手的录像。", "记者把这句话写成了标题。下一个对手的主教练看到后，把战术又改了一遍。", "《不看书只看录像，这人是来上班的》", [], ["solo"], ["科比"]],
+    ["说实话我还没翻开，等休赛期再看。", "你把书举起来给镜头看了一眼，塑封还在。评论区一片「真实」。", "《塑封都没拆，至少他没装》", [], ["quiet"], ["约基奇"]]
+  ]);
+  const farewell = q("farewell", "告别", "身体跟不上了，最后一页怎么写", "生涯到了尾声，你发现身体已经跟不上比赛的节奏。怎么离开，由你自己决定。", 1, [
+    ["默默选择退役。", "赛季结束后，球队发了一封简短的声明。很多人第二天才反应过来：昨晚就是最后一场。", "《怎么没人告诉我那是最后一场》", [], ["quiet"], ["邓肯"]],
+    ["策划退役仪式，必须保证在每一个球馆获得尊重。", "每个客场都准备了致敬视频和礼物。巡演排得很满，比赛本身反倒成了中场节目。", "《粉丝：传奇值得全联盟起立。黑子：尊重还带巡回预约的？》", ["glory", "mic"], [], []],
+    ["提前宣布这是最后一季，最后一场放开了投。", "最后一夜你出手了五十次，全场没有人劝你传球。球进不进，观众都站着。", "《最后一场，出手五十次，没人有意见》", [], ["solo"], ["科比"]],
+    ["再打一年，哪怕打替补，也留在这支队里带新人。", "你坐在替补席最靠近教练的位置。暂停时新人先看你，再看战术板。", "《最后一年，他成了全队最贵的助教》", [], ["loyal", "mentor"], ["诺维茨基", "吉诺比利"]]
+  ]);
+  const insertAfter = /* @__PURE__ */ new Map([[1, [garbage]], [2, [celebrate]], [5, [milestone]], [6, [credit, blame]], [8, [book]], [10, [farewell]]]);
+  const oldToNew = [];
+  const expanded = [];
+  const shelved = /* @__PURE__ */ new Set([11]);
+  nodes.forEach((node, i) => {
+    if (shelved.has(i)) return;
+    oldToNew[i] = expanded.length;
+    expanded.push(node, ...insertAfter.get(i) || []);
+  });
+  expanded.forEach((node, j) => {
+    node.phase = String(j + 1).padStart(2, "0") + " / " + node.phase.replace(/^\d+\s*\/\s*/, "");
+  });
+  routes.forEach((route, i) => {
+    route.anchors = i === 0 ? expanded.map((node, j) => [j, node.james]) : route.anchors.filter(([j]) => oldToNew[j] !== void 0).map(([j, choice]) => [oldToNew[j], choice]);
+  });
+  sources.push(
+    { text: "NBA 赛后访问：约基奇谈穆雷有些晚上就是队里第一人", site: "NBA 官网" },
+    { text: "NBA：汤普森赛后评价库里的抢七表现", site: "NBA 官网" },
+    { text: "骑士：2016年总决赛第六场赛后，詹姆斯谈队友及教练的功劳（采访节录）", site: "NBA 官网" },
+    { text: "NBA／AP：2018年总决赛第一场赛后采访，詹姆斯不揣测J.R.史密斯的想法", site: "NBA 官网" },
+    { text: "NBA／AP：次战前采访，詹姆斯谈J.R.史密斯的反弹能力", site: "NBA 官网" },
+    { text: "NBA刊载的现场采访：詹姆斯谈如何配合东契奇（2026年1月）", site: "NBA 官网" }
+  );
+  const extraAnchors = {
+    "科比": [[6, 3]],
+    "乔丹": [[5, 0], [8, 0]],
+    "库里": [[6, 1], [9, 0], [11, 0]]
+  };
+  const legacy = expanded.filter((node) => !node.added);
+  const at = (li) => expanded.indexOf(legacy[li]);
+  routes.forEach((route) => {
+    const k = Object.keys(extraAnchors).find((name) => route.name.includes(name));
+    if (k) route.anchors.push(...extraAnchors[k].map(([li, choice]) => [at(li), choice]));
+  });
+  expanded.forEach((node, j) => {
+    if (!node.added) return;
+    node.options.forEach((o, choice) => (o.stars || []).forEach((star) => {
+      const r = routes.find((route) => route !== routes[0] && route.name.includes(star));
+      if (r) r.anchors.push([j, choice]);
+    }));
+  });
+  const ledger = [
+    [[], [], [], ["quiet"]],
+    [["range"], ["quiet"], [], ["solo"]],
+    [["solo"], [], ["quiet"], []],
+    [["loyal"], ["ride"], ["quiet"], []],
+    [["range", "late"], ["late"], ["quiet"], ["pass"]],
+    [["loyal"], ["solo"], [], ["mentor"]],
+    [[], ["range"], ["quiet"], ["solo"]],
+    [[], [], ["nice"], []],
+    [[], [], [], []],
+    [["loyal"], [], ["ride"], []],
+    [[], [], ["quiet"], ["mentor"]],
+    [["mentor"], ["rest"], [], []],
+    [["nice"], ["nice"], [], []]
+  ];
+  ledger.forEach((row, i) => row.forEach((tags, j) => {
+    if (tags.length) legacy[i].options[j].ledger = tags;
+  }));
+  return { nodes: expanded, routes, sources };
+})();
+
+/* ---- forum.js ---- */
+window.FORUM = (() => {
+  const h = window.h;
+  const P = {
+    F: "护卫队一号",
+    // 你的粉丝：「不接受反驳」「懂球的都懂」
+    G: "老大说得都对",
+    // 你的无脑粉：路线越像詹姆斯越常出现
+    H: "理性看球不吹不黑",
+    // 你的黑子：每句以「不吹不黑」开头，然后开黑
+    B: "专业打假二十年",
+    // 你的凶黑：路线越像詹姆斯越常出现，直接拿詹姆斯作比
+    Y: "我就静静看着",
+    // 阴阳怪气，省略号
+    K: "曼巴门徒24",
+    // 科比球迷，什么都能扯到 24 号
+    M: "芝加哥六比零",
+    // 乔丹老球迷，护着 23 号
+    S: "三十号的射程",
+    // 库里球迷，什么都能扯到三分
+    C: "主场季票二十年",
+    // 主队老球迷，自称「俺」
+    P: "路过看个热闹",
+    // 路人：「纯路人」
+    T: "录像课代表",
+    // 战术党：只聊回合
+    D: "Excel看球",
+    // 数据党：先摆数
+    O: "九十年代过来人",
+    // 老球迷：「想当年」
+    J: "绷不住了家人们",
+    // 段子手
+    X: "刚入坑求带"
+    // 萌新
+  };
+  const threads = [
+    // 01 入场
+    [
+      [["O", "想当年好苗子都在大学打满四年，现在肯读一年都算尊师重道了。"], ["H", "不吹不黑，还没打职业呢，护卫队都建好了？先看他能不能在疯三扛住包夹。"], ["F", "提前占座不行吗？大学打出来的基本功最扎实，老大这步走得稳，不接受反驳。", 1], ["M", "读大学好，乔丹也是北卡读了三年才出来的。别的我就不多说了。"]],
+      [["F", "十八岁就敢直接参选，这胆量本身就是天赋的一部分。懂球的都懂。"], ["H", "不吹不黑，一场职业比赛没打，退役专题先做好了。捧得越高，我瓜子备得越多。"], ["K", "高中直接进联盟还打出来的，我认识一个，穿过 8 号和 24 号。年轻人慢慢熬吧。"], ["J", "家人们，剪辑师比他先领到工资。"], ["P", "纯路人，有一说一，天赋是真的，被捧杀的风险也是真的。"]],
+      [["O", "欧洲回来的一直被说身体不行，后来一个德国人、一个塞尔维亚人把这话打了回去。"], ["T", "欧洲成人联赛挡拆读秒抠得很细，早点吃成年人的对抗不亏。"], ["H", "不吹不黑，去欧洲是因为这边没人要吧？"], ["F", "没人要？球探排着队呢，是老大自己想先练两年。黑子先查查资料。", 2]],
+      [["X", "小联赛是哪个联赛？哪里能看直播？"], ["P", "纯路人，搜了一圈，连集锦都没有。"], ["F", "没集锦才好。等老大打出来，你们现在发的帖子全是黑历史。"], ["H", "不吹不黑，等他打出来再说。每年这种“被埋没的天才”能凑三个联赛。", 2], ["J", "球探：这谁？三年后的球探：这谁签的？"]]
+    ],
+    // 02 定位
+    [
+      [["T", "无球绕三个掩护再出手，另外四个人也得跟着动，这才是体系。"], ["S", "欢迎来到三分时代。先说好，这条路上有个 30 号，别急着比。"], ["H", "不吹不黑，投不进的夜晚怎么办？总不能把“牵制力”写进技术统计吧。"], ["F", "牵制力就是统计不出来的贡献。你数数对面教练站起来几次了。", 2]],
+      [["O", "篮下吃苦活的，以前叫蓝领，现在叫“数据不好看”。"], ["D", "他在场时球队每百回合少丢六分。你跟我说他只拿8分？"], ["H", "不吹不黑，8 分就是 8 分，蓝领吹成核心就没意思了。"], ["F", "没他护框，你家外线敢那么扑？看球别只看得分栏。", 2]],
+      [["F", "篮板摘下来自己推，一个人就是一套反击。这种打法联盟能有几个？"], ["H", "不吹不黑，球全在他手里，队友只能站底角看戏。三双是他的，空位投丢是队友的。"], ["T", "拉回放看，底角那位不是站桩，是在把弱侧协防拉开。站位也是战术。", 1], ["P", "纯路人，这打法怎么这么眼熟？上一个这么打的，是不是那个 23 号前锋。"], ["J", "底角队友：请问我的工伤认定什么时候批下来。"]],
+      [["K", "中距离加背身，最后一球自己来。这孩子有点东西，曼巴精神。"], ["M", "楼上别急着认亲，这是芝加哥的手艺。", 0], ["H", "不吹不黑，全场都知道他要投哪儿，效率能高到哪去。"], ["F", "知道又怎样？防得住吗？", 2]]
+    ],
+    // 03 首队
+    [
+      [["C", "这几年俺们主场就靠他一个人，票都是冲他买的。"], ["H", "不吹不黑，赢了是他带队有方，输了就开始数队友里有没有全明星。好处全占。"], ["F", "就这套阵容，换谁来能带进总决赛？你行你上。", 1], ["T", "对面战术板画的是四个人围他一个，剩下四位得接得住球才行。"], ["P", "纯路人，管理层是不是该干点活了。"]],
+      [["O", "先跟老将学，老派路子。"], ["K", "当年有人也是这么跟着大个子学赢球的，后来的事大家都知道。"], ["H", "不吹不黑，说是双核，其实就是二当家。"], ["F", "二当家怎么了？学赢球不丢人。再说录像课他到得比谁都早。", 2]],
+      [["P", "纯路人，愿意打替补的年轻人现在不多了，好感加一。"], ["D", "替补出场，末节上场时间却是全队第一。“第六人”其实只是编制问题。"], ["J", "介绍首发的时候他在喝水，终场的时候他在接受采访。"], ["H", "不吹不黑，打不上首发就说打不上，别包装成格局。"], ["F", "末节全程在场上的“打不上首发”？你再品品。", 3]],
+      [["H", "不吹不黑，才打出点名堂就要管理层围着他转。阵容是为赢球配的，还是为他的数据配的？"], ["F", "核心提需求天经地义。围绕最强的人建队，哪支球队不是这么干的？", 0], ["D", "数据确实涨了：得分、助攻都是生涯新高。球队胜场没涨，这个也得写进表里。"], ["P", "纯路人，让阵容配合核心没毛病，把“先保证数据”说出口就有点那个了。"], ["M", "乔丹当年也跟管理层不对付，但人家吵的是怎么赢球。"]]
+    ],
+    // 04 转会
+    [
+      [["C", "留下来！俺们这城市不大，可对你是真心的。"], ["O", "一人一城的故事，现在越来越少了。"], ["H", "不吹不黑，留下来是因为外面没有更好的报价吧。"], ["F", "顶薪报价摆了一桌子，老大选了留下。黑子连新闻都不看。", 2], ["D", "续约以后，下三年的薪资空间会更紧，这笔账也得算进去。"]],
+      [["H", "不吹不黑，打不过就加入。这冠军拿了我也不认。"], ["F", "自由球员选一支会打球的队，犯了哪条规矩？", 0], ["P", "纯路人，规则允许是真的，含金量被打折也是论坛规矩。两边都别急。"], ["S", "提醒一下，上一个这么干的拿了两个总决赛MVP，照样被喷到现在。"], ["J", "新队友见面会：欢迎欢迎，战术板不用改，你站这儿就行。"]],
+      [["O", "被交易走的人往往打得最狠。"], ["T", "进新队的体系里先找到自己的位置，比开发布会难多了。"], ["P", "纯路人，不吵不闹去报到，这种我愿意看。"], ["H", "不吹不黑，被交易说明原来的队觉得他不值那个价。"], ["F", "也可能是原来的队不识货。走着瞧。", 3]],
+      [["H", "不吹不黑，换队就换队，包个电视时段现场宣布是几个意思？"], ["F", "老大的去向全国都想知道，上电视怎么了？自由球员选队天经地义，不接受反驳。", 0], ["C", "那天晚上俺把球衣收进了柜子最底下。没烧，舍不得。"], ["P", "纯路人，上一个这么搞直播的被骂了十年。这是照着剧本来的？"], ["J", "广告比新队阵容先公布，属实是商业奇才。"]]
+    ],
+    // 05 败局
+    [
+      [["T", "射程一扩，包夹就得追出来，篮下自然就空了。"], ["S", "来了来了，欢迎加入。练三分这条路没有捷径。"], ["H", "不吹不黑，被打爆了才想起来练投篮，早干嘛去了？"], ["F", "能补短板才叫巨星，谁一出道就十项全能？", 2]],
+      [["F", "输了球不甩锅，一个夏天都泡在馆里练背身，这态度我服。"], ["H", "不吹不黑，昨天还说“他不需要背打”，今天就成了“补强短板”。护卫队的口径能不能统一一下？", 0], ["O", "找老前辈学脚步是正路。低位这门手艺，学会了能吃到退役。"], ["P", "纯路人，输了去练而不是去找队友的毛病，这点可以。"]],
+      [["T", "主防对面头牌，换防和协防的位置一个都没漏。"], ["D", "对位命中率压到三成出头。进攻只拿十四分，这账我认。"], ["H", "不吹不黑，进攻不行了才说自己是防守球员。"], ["F", "两头都能打叫全能。你家主力防过对面头牌吗？", 2]],
+      [["H", "不吹不黑，被包夹就传，说白了就是关键时刻不敢自己来。"], ["T", "被包夹就该传出去，空位投篮的命中率比一打二高。", 0], ["K", "这要是科比，两个人包夹也照样投。我不是说谁对，我就是说一下。"], ["F", "投进了叫信任，投丢了叫不敢投，反正怎么说你们都有理。"]]
+    ],
+    // 06 归属
+    [
+      [["D", "奢侈税账单一出来，老板可能比对手还先拆队。"], ["O", "冠军班底能多留一年就多留一年，散了就再也凑不齐了。"], ["H", "不吹不黑，待在舒适区当然舒服。"], ["F", "卫冕叫舒适区？你卫冕一个我看看。", 2]],
+      [["T", "完整战术权是双刃剑：赢了叫体系，输了叫独裁。"], ["H", "不吹不黑，又要战术权又要挑队友，建议直接兼任主教练。"], ["F", "能拿到权说明有本事。没本事的想要还没人给。", 1], ["J", "主教练：我负责暂停的时候喊“加油”。"]],
+      [["C", "他回来那天，俺把柜子底下那件球衣又翻了出来。说多了都是泪。"], ["H", "不吹不黑，走的时候上电视，回来的时候谈补强。情怀和生意他一样没落下。"], ["F", "回家还要被骂？带着冠军经验回来帮老东家，这叫有情有义。", 1], ["P", "纯路人，走了又回，这剧情我好像追过一遍，上一位主角姓詹。"], ["J", "同一个账号，两条旧帖：一条骂他走，一条骂他怎么才回来。"]],
+      [["O", "把球队交给后生，自己退一步，这种老将越老越受人尊敬。"], ["M", "乔丹可没让过。不过各有各的活法。"], ["H", "不吹不黑，嘴上说让，关键球还不是他来。"], ["F", "是年轻人自己把球传回来的，这也能怪到老大头上？", 2], ["X", "所以接班到底是让他投最后一球，还是让他开会说了算？"]]
+    ],
+    // 07 总决赛
+    [
+      [["F", "最省力也最高效的得分方式就是快攻，老大这是聪明。扣篮集锦你们不爱看？"], ["H", "不吹不黑，防守交给队友，快攻留给自己。脏活别人干，数据他来拿。", 0], ["T", "拉回放看，对面还在进攻，他已经过了半场。后场四防五，那几个篮板都是队友拼下来的。"], ["C", "俺只想这轮系列赛别这么早结束。谁得分都行。"], ["P", "纯路人，落后这么多，能得分总比不得分强。但这么打，下一场对面肯定针对。"]],
+      [["D", "把对方大个拉出来以后，他的护框效率直接腰斩。数据组最爱这个。"], ["S", "看到没，这就是空间。"], ["H", "不吹不黑，投不进就是浪，哪来那么多“时代”。"], ["F", "打法选对了，进不进是手感问题。别拿结果倒推决策。", 2]],
+      [["T", "一个回合守满二十四秒，比得两分更磨对手。"], ["J", "看这场我睡着了三次，每次醒来比分只变了两分。"], ["H", "不吹不黑，这球难看得我想退票。"], ["F", "总决赛就得这么熬，冠军不是集锦剪出来的。", 2]],
+      [["M", "球给最好的人，做最熟的那一下。这才是总决赛。"], ["K", "这味对了。"], ["H", "不吹不黑，全场都知道他要干嘛，对面要是守住了呢？"], ["F", "守住了算我的。你倒是守一个。", 2], ["T", "被看穿了还硬做，拼的是执行和细节。第三节那个假动作已经埋好了。"]]
+    ],
+    // 08 采访·归功
+    [
+      [["H", "不吹不黑，投绝杀的在旁边站着，他先讲了五分钟自己。"], ["F", "全队最高分，说两句怎么了？没有他前面四十分钟，哪来的绝杀机会。", 0], ["P", "纯路人，讲自己可以，第一句先提投绝杀那位会更好。"], ["J", "投绝杀的：那我先回更衣室洗澡了。"]],
+      [["F", "把镜头让给队友，这才是老大该有的样子。"], ["H", "不吹不黑，递个麦护卫队能吹三天。导播切回来的时候，他还站在画面正中间呢。", 0], ["C", "俺就爱看年轻人对着镜头结巴，太真实了。"], ["P", "纯路人，不管是不是作秀，年轻人确实露脸了。"]],
+      [["T", "那个掩护是真好，弱侧那位也把人带走了。不剪就对了。"], ["X", "所以这球到底算谁的？"], ["P", "算全队的。", 1], ["H", "不吹不黑，这回答我挑不出毛病。难得。"]],
+      [["H", "不吹不黑，投进了是他设计的，投丢了估计就是年轻人自己选的。"], ["F", "战术本来就是他画的，说句实话还不让了？", 0], ["J", "投绝杀的：那我下回出手前先打个报告。"], ["K", "绝杀就是绝杀，谁投的算谁的。这有什么好设计的。"]]
+    ],
+    // 09 采访·失误
+    [
+      [["H", "不吹不黑，当众点名队友，更衣室还要不要了？"], ["F", "话是重了点，但说的是事实。职业球队就该有标准。", 0], ["M", "乔丹当年训练里骂得更狠。但那是关起门来骂。"], ["P", "纯路人，在训练馆说和在镜头前说，是两码事。"]],
+      [["P", "纯路人，这回答加分。"], ["H", "不吹不黑，这回锅分得挺匀。等夺冠那天，看看功劳是不是也分得这么匀。"], ["F", "黑子连认错都要挑刺，属实没话找话了。", 1], ["T", "最后几秒的沟通确实是两个人的事，暂停之前就该喊清楚。"]],
+      [["H", "不吹不黑，嘴上说“不知道他看到了什么”，那个表情已经被截成表情包了。"], ["F", "换你你不懵？没在镜头前骂人，下场照样给球，还要怎样。", 0], ["J", "表情包比比赛流传得还广，名场面。"], ["P", "纯路人，不替队友编理由，算是给了台阶。"]],
+      [["H", "不吹不黑，锅甩给教练，数据留给自己，满分答卷。"], ["F", "他确实打满了全场啊，这也要骂？", 0], ["T", "最后那套战术是谁布置的，确实得问教练。回放里暂停后的站位全错了。"], ["P", "纯路人，说的都是事实，可这个时候说出来，就是另一个意思了。"]]
+    ],
+    // 10 再出发
+    [
+      [["C", "一辈子守一座城，这才是俺们想要的结局。"], ["D", "这个年纪续长约，一般第三年开始下滑，这笔账得算。"], ["H", "不吹不黑，留下来养老呗。"], ["F", "留下来陪球队扛下滑期叫养老？你对养老是不是有什么误解。", 2]],
+      [["T", "合拍的体系比城市名气重要。"], ["X", "这是哪支队？我真没听说过。"], ["P", "纯路人，不挑大城市，难得。"], ["H", "不吹不黑，小球市去了也没人看，过两年又该想走了。"]],
+      [["H", "不吹不黑，打不过就加入，老了也一样。"], ["F", "这个年纪了，想赢球有错？", 0], ["P", "纯路人，这冠军算几成，他自己心里有数就行。"], ["J", "新队友：欢迎，你的位置是替补席第一个座位。"]],
+      [["H", "不吹不黑，墙上的冠军旗又不是他挂的。去豪门是打球还是拍电影？"], ["F", "豪门也得有人扛。老大去了，这支队才有人看。", 0], ["K", "那件球衣的分量不轻，穿上了就别给它丢人。我们盯着。"], ["P", "纯路人，今年这套阵容确实一般。他是去补课的还是去镀金的，看两年再说。"]]
+    ],
+    // 11 2020
+    [
+      [["T", "留在场上但不拿球，只拉弱侧，这才是给队友练收官。"], ["H", "不吹不黑，领先十二分还不下，就是不想让替补出镜。"], ["F", "没看懂就别喷。他在场上，对面才不敢放手包夹。", 1], ["X", "“收官”是什么意思？"]],
+      [["H", "不吹不黑，最后两分钟不下场，就为了喂一个空接凑三双。数据刷子实锤。"], ["F", "正常打挡拆传出来的助攻，怎么就成刷了？你刷一个我看看。", 0], ["D", "我拉了回放，这球是正常的挡拆读秒。但教练本来确实准备换人了，这个也是事实。"], ["K", "差一个助攻而已。要是科比……算了，他不传。"], ["J", "技术台：其实我们也挺想早点下班的。"]],
+      [["T", "最后一个防守回合逼出了二十四秒违例，这比一次助攻值钱。"], ["P", "纯路人，这种没人看的回合才见人品。"], ["H", "不吹不黑，防一个回合护卫队就要上热搜，宣传部比防守还勤快。"], ["F", "没人看见要挨骂，看见了又说是作秀。怎么做都不对呗。", 2]],
+      [["P", "纯路人，差一次助攻说下就下，路转粉了。"], ["H", "不吹不黑，这次我没话说。"], ["F", "黑子没话说的时候最可爱。", 1], ["X", "九次助攻也很厉害了吧？"]]
+    ],
+    // 12 晚年
+    [
+      [["F", "让也挨骂，不让也挨骂，你们到底要他怎样？"], ["H", "不吹不黑，这不叫让，叫打不动了。", 0], ["P", "纯路人，两种说法都只对一半，关键看年轻人有没有接住。"], ["O", "老将能放下身段的，不多。"]],
+      [["Y", "养生馆开业了，背靠背一律轮休。我就静静看着……"], ["F", "这把年纪还在打，你行你上。", 0], ["D", "少打十场，换季后赛每场多两分钟高强度，这个交换值。"], ["X", "那买了票的人怎么办？"], ["J", "票价：全价。上场时间：精简版。", 3]],
+      [["H", "不吹不黑，又换队了。赛季总结的最后一页永远是登机牌。"], ["F", "有人抢说明还能打。没人要的时候你们又该说过气了。", 0], ["C", "去哪儿俺都看。就是球衣又得买新的。"], ["P", "纯路人，换了这么多队，以后退役球衣挂哪儿都得开会商量。"]],
+      [["O", "体面地走最好，别等到被人赶下场。"], ["H", "不吹不黑，这个我支持。真心的。"], ["F", "也太早了吧，再打两年怎么了。"], ["X", "那他退役以后干嘛？"]]
+    ],
+    // 13 历史评价
+    [
+      [["M", "这回答可以，懂规矩。"], ["H", "不吹不黑，心里想的是第一，嘴上说致敬前辈。"], ["F", "谦虚你骂，不谦虚你也骂。", 1], ["P", "纯路人，不同时代确实很难比，这话没毛病。"]],
+      [["D", "得分、助攻、出场时间都摆在表上。我负责做表，你们负责吵。"], ["F", "数据摆在那儿，排第几你们自己看。"], ["H", "不吹不黑，总决赛输的那几次也在表上，别只看一列。", 1], ["K", "历史地位这种事，先问问 24 号同不同意。"], ["M", "楼上往后稍稍，先问 23 号。芝加哥那个。", 3]],
+      [["T", "这就对了，先回去看那个回合。"], ["J", "本来是进来吵架的，结果把录像看完了。"], ["Y", "说得好听，不就是不敢说排名……"], ["F", "不说排名挨骂，说了更挨骂，你们赢了。", 2]],
+      [["F", "打赢那轮翻盘，说自己最好一点都不过分。"], ["H", "不吹不黑，自己封自己历史最佳，这脸皮也是历史级的。", 0], ["M", "真正的历史第一，从来不用自己说。"], ["K", "排队，谢谢。"], ["P", "纯路人，球员觉得自己最好很正常，信不信是另一回事。"]]
+    ]
+  ];
+  const added = [
+    [2, "#垃圾时间 · 最后十秒", [
+      [["O", "垃圾时间不出手，老规矩。现在守的人不多了。"], ["H", "不吹不黑，这次没话说。"], ["F", "黑子没话说的时候最可爱。", 1], ["P", "纯路人，握手那一下比两分值钱。"]],
+      [["H", "不吹不黑，领先二十分，最后十秒还上篮，就为了那两分。数据刷子实锤。"], ["F", "比赛没结束就要打完。规则哪条写了不许得分？", 0], ["O", "想当年这么干，下个回合就得挨一肘。"], ["T", "拉回放看，对面五个人已经站着不动了。这两分的防守强度是零。"], ["J", "技术统计：加两分。对面替补席：记住了。"]],
+      [["P", "纯路人，这球传得我有点感动。"], ["C", "俺就爱看新人第一次出手，手都在抖。"], ["H", "不吹不黑，传球可以，别又让护卫队吹三天。"], ["F", "就吹，怎么了？", 2]],
+      [["S", "这距离，这胆量，我喜欢。"], ["H", "不吹不黑，领先二十分还投这种球，不尊重对手。"], ["F", "观众花钱是来看表演的。进了你又该截图当壁纸了。", 1], ["O", "想当年……算了，时代变了。"]]
+    ]],
+    [4, "↳ 赛后镜头 · 庆祝动作", [
+      [["O", "赢了就走，老派。"], ["J", "四十分三双，庆祝动作：挥手。剪辑师：素材呢？"], ["H", "不吹不黑，这回挑不出毛病。"], ["F", "低调，是因为不需要靠动作来证明。", 2]],
+      [["F", "四十分加三双，戴个王冠怎么了？实至名归，不接受反驳。"], ["H", "不吹不黑，王冠是自己给自己戴的，这仪式感也是历史级的。", 0], ["M", "有的人不用戴王冠，大家也知道他是谁。"], ["P", "纯路人，这动作有点眼熟，是不是有位球星就爱这么比。"], ["J", "对面球迷：这个动作我记下了，季后赛还给你。"]],
+      [["M", "这个耸肩，我可太熟了。"], ["K", "楼上别激动，学得像不代表是。", 0], ["H", "不吹不黑，学谁不好学这个，压力是自己找的。"], ["F", "四十分三双的人，有资格耸肩。", 2]],
+      [["S", "晚安。这动作谁带火的，不用我多说吧。"], ["H", "不吹不黑，在客场比这个，下次来等着被嘘。"], ["F", "被嘘说明他们记住了。", 1], ["J", "客场球迷：睡不着，谢谢。"]]
+    ]],
+    [8, "#里程碑 · 输球夜", [
+      [["K", "输球夜不谈数据。这味对了，曼巴精神。"], ["H", "不吹不黑，嘴上说不在乎数据，数据倒是一个没少拿。"], ["F", "输了球只想着比赛，这才是老大。", 1], ["P", "纯路人，这句话我信一半，另一半看下一场。"]],
+      [["H", "不吹不黑，输了球，先聊了十分钟“工程”。今晚怎么输的，有人问吗？"], ["F", "两万分、五千板、五千助，历史上有几个？聊聊怎么了，不接受反驳。", 0], ["D", "这三项同时达标的确实不多，这是事实。今晚他的正负值全队最低，这也是事实。"], ["M", "有些里程碑是顺便拿的，有些是专门去拿的。"], ["J", "记者：今晚为什么输？他：我们先看一下工程进度表。"]],
+      [["P", "纯路人，这回答听着舒服。"], ["T", "他报的那几个名字，确实都是给他做掩护最多的人。"], ["H", "不吹不黑，话说得漂亮，球还是输了。"], ["F", "输球夜还记得谢队友，这就是领袖。", 2]],
+      [["J", "全联盟都知道他的里程碑，除了他自己。"], ["O", "有些人是真不看技术统计，我信。"], ["H", "不吹不黑，装的吧？"], ["F", "他是真的在问几点训练。黑子别以己度人。", 2]]
+    ]],
+    [14, "#赛后采访 · 读书角", [
+      [["P", "纯路人，能讲出细节，是真看了。"], ["H", "不吹不黑，这回没话说。"], ["F", "老大场下也在学习，这就是职业。"], ["J", "记者：好的，下一个问题。"]],
+      [["H", "不吹不黑，“很聪明的人”。这本书到底翻到第几页了？"], ["F", "一句话概括主角，言简意赅。非要写八百字读后感？", 0], ["J", "语文老师：请展开说说。他：很聪明。"], ["P", "纯路人，书是每场都带，页数好像一直没变。"], ["K", "我们这边的人不带书进球馆，带的是录像。"]],
+      [["K", "不看书，只看下一个对手的录像。这句我能裱起来。"], ["T", "他说的是实话，录像室的灯确实是他最后关的。"], ["H", "不吹不黑，记者问书你答录像，答非所问。"], ["F", "这叫专注。", 2]],
+      [["J", "塑封都没拆，至少他没装。"], ["P", "纯路人，这个真实，好感加一。"], ["H", "不吹不黑，没看就别带进球馆摆拍。"], ["F", "人家说了休赛期看。你书架上没拆封的书少吗？", 2]]
+    ]],
+    [17, "↳ 谢幕看台 · 留一张票", [
+      [["O", "一封声明就走了，真低调。"], ["X", "所以我错过最后一场了？？"], ["H", "不吹不黑，这个走法我服。"], ["C", "俺连句再见都没来得及喊。"]],
+      [["H", "不吹不黑，退役还要每个球馆排队致敬，尊重是巡回预约的？"], ["F", "打了这么多年，值得全联盟起立。别的传奇办巡演，你们怎么不说？", 0], ["K", "告别巡演可以办，但最后一场得是比赛，不是晚会。"], ["P", "纯路人，礼物收了三十份，比赛集锦反倒没几个镜头。"], ["J", "客场主持人：致敬视频放完了，现在可以开始比赛了吗？"]],
+      [["K", "最后一场，放开了投。这才叫告别。"], ["D", "出手五十次，这个数字本身就够写进历史了。"], ["H", "不吹不黑，五十次出手，队友全场都在喂球，这也行？"], ["F", "最后一夜，全场都想看他投。你不想看？", 2]],
+      [["C", "留下来带新人，俺们主场的球迷记一辈子。"], ["O", "一辈子一支队，最后一年坐替补席，这种老将没几个了。"], ["H", "不吹不黑，打不动了就退，占着名额干嘛。"], ["F", "新人暂停时先看他，再看战术板。这个名额值。", 2]]
+    ]]
+  ];
+  const shelvedSuccession = [
+    [["F", "主动把最后一攻交给年轻人，这格局谁有？"], ["H", "不吹不黑，嘴上说交给他，关键球还不是得看他点头？我等着看。", 0], ["T", "无球跑到他找得到的位置，这才是能兑现的交接。"], ["J", "记者：所以谁是老大？两人：他。评论区：？"]],
+    [["H", "不吹不黑，放权只放一半，新核心还得等管理员审批。"], ["F", "经验摆在那儿，最后一球多个人把关怎么了？", 0], ["P", "纯路人，过渡期可以理解，就是别一过渡就是五年。"], ["T", "两个持球点抢最后一攻，最开心的是对面防守。"]],
+    [["D", "丹佛那位中锋也说过，搭档有些晚上就是队里最好的人。冠军队都这么说话。"], ["O", "谁手热给谁，老规矩。"], ["H", "不吹不黑，话说得漂亮，就看哪天真把最后一球交出去。"], ["F", "他交出去的球，比你看过的比赛都多。", 2]],
+    [["H", "不吹不黑，不当老大就走，这剧本又来了。"], ["F", "球员有选队的自由，别上纲上线。", 0], ["C", "又要走？俺的衣柜都快放不下他的球衣了。"], ["P", "纯路人，想走可以，别挑新人刚起来的那个赛季走。"]]
+  ];
+  const shelvedFarewell = [
+    [["F", "还能打为什么不打？多看一年是一年。"], ["H", "不吹不黑，再打一年，累计数据又能往上堆一截。", 0], ["D", "每多打一场，纪录的门槛就再抬高一截，后来的人更难追了。"], ["X", "他到底多大了？"], ["P", "纯路人，能跟下一代同场打一回，这画面以后能讲给孙子听。"]],
+    [["C", "俺要去现场，票再贵也去。"], ["K", "最后一场就该在主场打。这个我懂。"], ["H", "不吹不黑，告别巡演我就不凑热闹了。"], ["F", "没人请你。", 2]],
+    [["O", "一封声明就走了，真低调。"], ["X", "所以我错过最后一场了？？"], ["F", "不搞仪式也挺好，打球就是打球。"], ["H", "不吹不黑，这次没上电视宣布，我给个好评。"]],
+    [["T", "最后一年干的是教练的活，这才叫传承。"], ["H", "不吹不黑，这个转型我真没想到。"], ["F", "他一直都这样，只是你们现在才注意到。", 1], ["P", "纯路人，能被新人记住的老将，比被纪录记住的多。"]]
+  ];
+  const specials = {
+    skill: [["F", "夏天练的东西全带上来了，这就是职业态度。"], ["H", "不吹不黑……好吧，这招确实有用。就这一次。"], ["T", "对面的防守预案里根本没有这一条。"], ["O", "老球员都知道，夏天练的东西，季后赛才见真章。"]],
+    payoff: [["F", "两个人一起答，这个画面我能看一百遍。"], ["H", "不吹不黑……行吧，这次我无话可说。下次再说。"], ["T", "两人互相打断，说的却是同一个挡拆，私下肯定练过。"], ["J", "公关：稿子白写了。"]]
+  };
+  const warm = [
+    [["F", "说句实话，这一步已经有巨星相了，不接受反驳。"], ["H", "不吹不黑，“巨星相”这词护卫队一个赛季能用八十二次，滤镜比转播镜头还厚。"]],
+    [["F", "黑子能不能看完比赛再来？"], ["H", "不吹不黑，看完了才来的。有一说一，这味儿越来越熟。"]],
+    [["F", "这格局，联盟找不出第二个。"], ["Y", "格局确实大，大到镜头都装不下别人……"]],
+    [["F", "懂球的都懂，这选择没毛病。"], ["H", "不吹不黑，每次都是“懂的都懂”，那不懂的你倒是给讲讲？"]],
+    [["F", "又有人酸了，酸就对了。"], ["H", "不吹不黑，不酸，就是觉得这剧情在哪儿看过。"]],
+    [["F", "这要是都不算顶级，那什么才算？"], ["O", "想当年被叫“顶级”的，我能数出一个首发阵容。"]],
+    [["F", "这要是换别人做，你们早吹上天了。"], ["H", "不吹不黑，换谁做我都这么说。"]],
+    [["F", "先赞后看，老大这波稳。"], ["J", "先赞后看可还行，你倒是看啊。"]]
+  ];
+  const hot = [
+    [["G", "历史第一提前预定。不服的自己去翻数据，反对的都是不懂球。"], ["B", "数据、话筒、下家，三件套齐了。这路子我熟，上一个这么走的叫勒布朗，连你们吹他的词都没换。"]],
+    [["G", "老大在场上呼吸一下，都是在提升队友。"], ["B", "队友：谢谢，但我想自己呼吸。越来越有“皇帝”那味了。"]],
+    [["G", "输了是队友不行，赢了是老大带飞，这有什么好争的？"], ["B", "熟悉的配方。锅都是别人的，镜头都是他的。当年喷詹姆斯的帖子，改个名字又能用了。"]],
+    [["G", "谁再黑一句我直接举报。老大的格局你们不配评价。"], ["B", "急了急了。建议护卫队改名叫公关部。"]],
+    [["G", "这选择就是篮球智商天花板，乔丹来了也得这么选。"], ["M", "别碰瓷，谢谢。"]],
+    [["G", "二十年后你们会庆幸看过他打球。"], ["B", "二十年后我只庆幸自己截了图。又是决定又是采访的，剧本抄得连标点都不改。"]],
+    [["G", "黑子越多，说明老大越伟大。"], ["B", "这逻辑詹蜜用了二十年，现在传给你们了是吧。"]],
+    [["G", "老大做什么都有他的道理，看不懂是你的问题。"], ["B", "看懂了：数据要好看，话要自己说，队要自己挑。"]],
+    [["G", "建议现在就退役球衣。"], ["Y", "建议先打完这个赛季……我就静静看着。"]],
+    [["G", "反对他的人，都没在凌晨四点看过他训练。"], ["K", "凌晨四点是我们的词，别乱用。"]]
+  ];
+  const endBase = [["F", "一路看下来，值了。"], ["H", "不吹不黑，黑了这么多年……最后一场我也守着看完了。"], ["P", "纯路人，吵了这么久，说到底大家不都还在看吗。", 1], ["C", "俺回去补第一场了。"]];
+  const endWarm = [[["G", "历史前五没问题吧？"], ["B", "前五？先把话筒放下再排。"]]];
+  const endHot = [[["G", "历史第一，不接受反驳。反驳的都是没看球。"], ["B", "数据、镜头、下家、话筒，四样占全了。这份生涯改个名字，就是那位的传记。"]], [["K", "两位都往后稍稍。"], ["M", "再说一遍，别碰瓷。"]]];
+  const fallback = [["T", "先看球，别拿标题当回放。"], ["P", "纯路人，看完了还有问题，再回来吵。"]];
+  const append = (floors, pairs) => pairs.reduce((all, [a, b]) => all.concat([[a[0], a[1]], [b[0], b[1], all.length]]), floors.slice());
+  const floorEls = (floors) => floors.map(([who, text, q], i) => {
+    const quoted = Number.isInteger(q) && floors[q] ? floors[q] : null;
+    return h(
+      "div",
+      { class: "forumFloor" + (quoted ? " forumReply" : "") },
+      h("b", null, i + 1 + " 楼 · " + (P[who] || P.P)),
+      quoted ? h("blockquote", { class: "forumQuote" }, "引用 " + (P[quoted[0]] || P.P) + "：" + quoted[1]) : null,
+      h("p", null, text)
+    );
+  });
+  const landmarks = ["#体测前瞻楼", "↳ 战术区 · 去看全回合", "#主场区 · 阵容讨论", "#自由市场直播帖", "↳ 战术区 · 看录像", "#旧主场同城楼", "#系列赛比分 · 尚未结束", "↳ 赛后镜头 · 功劳讨论", "#加时录像 · 别只截最后五秒", "#下一站 · 阵容预测", "↳ 复赛讨论 · 非观众席", "#夏天讨论 · 非即时转会", "#历史第几 · 本帖暂无共识"];
+  added.forEach(([pos, mark, floors]) => {
+    threads.splice(pos, 0, floors);
+    landmarks.splice(pos, 0, mark);
+  });
+  const build = ({ key, option, special, closing, heat = 0 } = {}) => {
+    var _a;
+    const i = Number.isInteger(key) ? key : -1;
+    if (closing) return append(endBase, heat >= 2 ? endHot : heat === 1 ? endWarm : []);
+    const base = special && specials[special] ? specials[special] : ((_a = threads[i]) == null ? void 0 : _a[option]) || fallback;
+    const k = Math.max(i, 0);
+    const extra = heat >= 2 ? [hot[k % hot.length], warm[(k + 3) % warm.length]] : heat === 1 ? [warm[k % warm.length]] : [];
+    return append(base, extra);
+  };
+  const render = (opts = {}) => {
+    const { headline, phase, key, closing } = opts;
+    const i = Number.isInteger(key) ? key : -1;
+    const floors = build(opts);
+    const landmark = closing ? "#生涯档案 · 讨论归档" : landmarks[i] || "#球迷看台";
+    const title = headline || (closing ? "退役之后，这份生涯怎么算？" : "今晚这一球你怎么看？");
+    return h(
+      "details",
+      { class: "forumThread" },
+      h("summary", { class: "forumHead" }, h("span", { class: "forumBadge" }, "虚构论坛"), h("span", null, title)),
+      h("div", { class: "forumMeta" }, (phase || (closing ? "落幕" : "球迷看台")) + " · " + landmark + " · ", h("span", { class: "forumReplyCount" }, floors.length + " 条回帖")),
+      floorEls(floors)
+    );
+  };
+  return { render, build, threads, specials, shelvedSuccession, shelvedFarewell };
+})();
+
+/* ---- poster.js ---- */
+window.POSTER = /* @__PURE__ */ (() => {
+  const W = 1080, H = 2400, PAD = 80;
+  const FONT = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif';
+  const C = { bg1: "#0b1226", bg2: "#161a3a", white: "#ffffff", muted: "#a9b3c9", gold: "#ffc94d", hot: "#ff6a3d", card: "rgba(255,255,255,.07)", cardLine: "rgba(255,255,255,.14)", ink: "#1b2033", red: "#d8322f" };
+  const JERSEY = {
+    "勒布朗·詹姆斯": ["23", "#6f263d", "#ffb81c"],
+    "迈克尔·乔丹": ["23", "#ce1141", "#ffffff"],
+    "科比·布莱恩特": ["24", "#552583", "#fdb927"],
+    "蒂姆·邓肯": ["21", "#1d1d1d", "#c4ced4"],
+    "斯蒂芬·库里": ["30", "#1d428a", "#ffc72c"],
+    "德克·诺维茨基": ["41", "#00538c", "#dfe5ea"],
+    "哈基姆·奥拉朱旺": ["34", "#ce1141", "#ffc72c"],
+    "魔术师约翰逊": ["32", "#fdb927", "#552583"],
+    "拉里·伯德": ["33", "#007a33", "#ffffff"],
+    "比尔·拉塞尔": ["6", "#007a33", "#ffffff"],
+    "威尔特·张伯伦": ["13", "#fdb927", "#552583"],
+    "沙奎尔·奥尼尔": ["34", "#fdb927", "#552583"],
+    "凯文·加内特": ["5", "#007a33", "#ffffff"],
+    "阿伦·艾弗森": ["3", "#1d1d1d", "#ed174c"],
+    "史蒂夫·纳什": ["13", "#1d1160", "#e56020"],
+    "凯文·杜兰特": ["35", "#1d428a", "#ffc72c"],
+    "科怀·伦纳德": ["2", "#ce1141", "#ffffff"],
+    "扬尼斯·阿德托昆博": ["34", "#00471b", "#eee1c6"],
+    "尼古拉·约基奇": ["15", "#0e2240", "#fec524"],
+    "马努·吉诺比利": ["20", "#1d1d1d", "#c4ced4"]
+  };
+  function wrap(ctx, text2, maxW, maxLines) {
+    const lines = [];
+    let line = "";
+    for (const ch of String(text2)) {
+      if (ctx.measureText(line + ch).width > maxW && line && !"，。！？、；：」》）…".includes(ch)) {
+        lines.push(line);
+        line = ch;
+        if (lines.length === maxLines) break;
+      } else line += ch;
+    }
+    if (lines.length < maxLines && line) lines.push(line);
+    else if (lines.length === maxLines && line) {
+      let last = lines[maxLines - 1];
+      while (last && ctx.measureText(last + "…").width > maxW) last = last.slice(0, -1);
+      lines[maxLines - 1] = last + "…";
+    }
+    return lines;
+  }
+  function text(ctx, s, x, y, size, color, weight = 400, maxW = W - PAD * 2, maxLines = 1, lh = 1.45, align = "left") {
+    ctx.font = weight + " " + size + "px " + FONT;
+    ctx.fillStyle = color;
+    ctx.textBaseline = "top";
+    ctx.textAlign = align;
+    const lines = wrap(ctx, s, maxW, maxLines);
+    lines.forEach((l, i) => ctx.fillText(l, x, y + i * size * lh));
+    ctx.textAlign = "left";
+    return y + lines.length * size * lh;
+  }
+  function roundRect(ctx, x, y, w, h, r, fill, stroke) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+    if (fill) {
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+  }
+  function label(ctx, s, y) {
+    ctx.fillStyle = C.gold;
+    ctx.fillRect(PAD, y + 4, 8, 30);
+    return text(ctx, s, PAD + 22, y, 30, C.gold, 700) + 16;
+  }
+  function avatar(ctx, name, cx, cy, r) {
+    const [num, base, trim] = JERSEY[name] || [name.slice(-1), "#33415c", "#ffffff"];
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fillStyle = base;
+    ctx.fill();
+    ctx.clip();
+    ctx.strokeStyle = trim;
+    ctx.lineWidth = r * 0.12;
+    ctx.globalAlpha = 0.9;
+    ctx.beginPath();
+    ctx.arc(cx, cy - r * 1.15, r * 0.62, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx - r * 1.35, cy - r * 0.1, r * 0.62, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx + r * 1.35, cy - r * 0.1, r * 0.62, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(255,255,255,.85)";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    text(ctx, num, cx, cy - r * 0.34, r * (num.length > 1 ? 0.86 : 1), trim, 800, r * 2, 1, 1, "center");
+  }
+  function draw(data) {
+    var _a, _b;
+    const cv = document.createElement("canvas");
+    cv.width = W;
+    cv.height = H;
+    const ctx = cv.getContext("2d");
+    const g = ctx.createLinearGradient(0, 0, W, 1500);
+    g.addColorStop(0, C.bg2);
+    g.addColorStop(1, C.bg1);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    const glow = ctx.createRadialGradient(W - 60, 80, 20, W - 60, 80, 760);
+    glow.addColorStop(0, "rgba(255,106,61,.42)");
+    glow.addColorStop(1, "rgba(255,106,61,0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, 900);
+    ctx.strokeStyle = "rgba(255,255,255,.07)";
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.arc(W + 40, 250, 430, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(W + 40, 250, 170, 0, Math.PI * 2);
+    ctx.stroke();
+    let y = PAD;
+    ctx.fillStyle = C.hot;
+    ctx.beginPath();
+    ctx.arc(PAD + 16, y + 22, 16, 0, Math.PI * 2);
+    ctx.fill();
+    text(ctx, "这次你要活成谁？", PAD + 46, y + 2, 36, C.white, 800);
+    roundRect(ctx, W - PAD - 190, y - 4, 190, 54, 27, "rgba(255,255,255,.12)");
+    text(ctx, "成分鉴定", W - PAD - 95, y + 9, 28, C.white, 700, 180, 1, 1, "center");
+    y += 130;
+    text(ctx, "我的生涯成分", PAD, y, 30, C.muted, 500);
+    y += 52;
+    y = text(ctx, data.heading, PAD, y, data.heading.length > 12 ? 76 : 100, C.white, 800, W - PAD * 2, 2, 1.16) + 14;
+    const bar = ctx.createLinearGradient(PAD, 0, PAD + 220, 0);
+    bar.addColorStop(0, C.gold);
+    bar.addColorStop(1, C.hot);
+    ctx.fillStyle = bar;
+    ctx.fillRect(PAD, y, 220, 10);
+    y += 44;
+    y = text(ctx, data.opener, PAD, y, 34, C.muted, 400, W - PAD * 2, 3) + 46;
+    if ((_a = data.players) == null ? void 0 : _a.length) {
+      y = label(ctx, "生涯成分", y);
+      const rowW = W - PAD * 2;
+      const row = (name, title, pct, drawAvatar) => {
+        roundRect(ctx, PAD, y, rowW, 128, 20, C.card, C.cardLine);
+        drawAvatar(PAD + 76, y + 58);
+        text(ctx, name, PAD + 144, y + 18, 38, C.white, 700, rowW - 360);
+        text(ctx, title, PAD + 144, y + 68, 26, C.muted, 400, rowW - 360);
+        text(ctx, pct + "%", PAD + rowW - 30, y + 26, 60, C.gold, 800, 220, 1, 1, "right");
+        roundRect(ctx, PAD + 144, y + 108, rowW - 174, 8, 4, "rgba(255,255,255,.12)");
+        const bw = Math.max(8, (rowW - 174) * pct / 100), bar2 = ctx.createLinearGradient(PAD + 144, 0, PAD + 144 + bw, 0);
+        bar2.addColorStop(0, C.gold);
+        bar2.addColorStop(1, C.hot);
+        roundRect(ctx, PAD + 144, y + 108, bw, 8, 4, bar2);
+        y += 146;
+      };
+      for (const p of data.players.slice(0, 4)) row(p.name, p.title, p.pct, (cx, cy) => avatar(ctx, p.name, cx, cy, 44));
+      if (data.other) row("其他球星", "零零碎碎，各沾一点", data.other, (cx, cy) => {
+        ctx.beginPath();
+        ctx.arc(cx, cy, 44, 0, Math.PI * 2);
+        ctx.fillStyle = "#33415c";
+        ctx.fill();
+        text(ctx, "…", cx, cy - 30, 44, C.white, 800, 88, 1, 1, "center");
+      });
+      y += 26;
+    }
+    if ((_b = data.badges) == null ? void 0 : _b.length) {
+      y = label(ctx, "论坛翻出来的旧账", y);
+      const colW = (W - PAD * 2 - 24) / 2;
+      data.badges.slice(0, 4).forEach((b, i) => {
+        const x = PAD + i % 2 * (colW + 24), yy = y + Math.floor(i / 2) * 176;
+        roundRect(ctx, x, yy, colW, 156, 20, C.card, C.cardLine);
+        text(ctx, b.title, x + 26, yy + 22, 33, C.white, 700, colW - 150);
+        roundRect(ctx, x + colW - 108, yy + 20, 84, 44, 22, C.hot);
+        text(ctx, "×" + b.count, x + colW - 66, yy + 28, 28, C.white, 800, 80, 1, 1, "center");
+        text(ctx, b.line, x + 26, yy + 78, 25, C.muted, 400, colW - 52, 2, 1.36);
+      });
+      y += Math.ceil(Math.min(data.badges.length, 4) / 2) * 176 + 30;
+    }
+    ctx.font = "700 34px " + FONT;
+    const hotLines = wrap(ctx, data.hot, W - PAD * 2 - 64, 3);
+    const cardH = 104 + hotLines.length * 49 + 24;
+    roundRect(ctx, PAD, y, W - PAD * 2, cardH, 22, "#fff8ee");
+    roundRect(ctx, PAD + 32, y + 28, 150, 46, 8, C.red);
+    text(ctx, "论坛热评", PAD + 107, y + 36, 27, "#ffffff", 700, 140, 1, 1, "center");
+    text(ctx, data.hot, PAD + 32, y + 98, 34, C.ink, 700, W - PAD * 2 - 64, 3, 1.44);
+    y += cardH + 54;
+    ctx.fillStyle = "rgba(255,255,255,.14)";
+    ctx.fillRect(PAD, y, W - PAD * 2, 2);
+    y += 34;
+    text(ctx, (data.count || 18) + " 站生涯，你决定怎么打球，论坛决定怎么记住你。", PAD, y, 28, C.muted, 400);
+    text(ctx, "来虎扑打一遍你自己的生涯 →《选秀出道，这次你要活成谁？》", PAD, y + 44, 30, C.gold, 700);
+    const outH = Math.max(Math.ceil(y + 44 + 30 + PAD), W);
+    const out = document.createElement("canvas");
+    out.width = W;
+    out.height = outH;
+    out.getContext("2d").drawImage(cv, 0, 0);
+    return out;
+  }
+  const toBlob = (cv) => new Promise((ok, fail) => cv.toBlob((b) => b ? ok(b) : fail(new Error("海报生成失败")), "image/png"));
+  return { draw, toBlob, JERSEY };
+})();
+
+/* ---- game.js ---- */
+"use strict";
+var __defProp = Object.defineProperty;
+var __getOwnPropSymbols = Object.getOwnPropertySymbols;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __propIsEnum = Object.prototype.propertyIsEnumerable;
+var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __spreadValues = (a, b) => {
+  for (var prop in b || (b = {}))
+    if (__hasOwnProp.call(b, prop))
+      __defNormalProp(a, prop, b[prop]);
+  if (__getOwnPropSymbols)
+    for (var prop of __getOwnPropSymbols(b)) {
+      if (__propIsEnum.call(b, prop))
+        __defNormalProp(a, prop, b[prop]);
+    }
+  return a;
+};
+(function() {
+  var _a;
+  const h = window.h;
+  const { nodes, routes, sources } = window.GAME || {};
+  const app = document.querySelector("#app");
+  if (!(nodes == null ? void 0 : nodes.length) || !(routes == null ? void 0 : routes.length)) return;
+  const SAVE_KEY = "nzg-career-v1";
+  const letters = "ABCDE";
+  let page = "home", picks = [], idx = 0, selected = null, finished = false;
+  try {
+    const sv = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+    if (sv && Array.isArray(sv.picks) && sv.picks.length <= nodes.length && sv.picks.every((v, i) => Number.isInteger(v) && v >= 0 && (v < nodes[i].options.length || v === nodes[i].options.length && (nodes[i].useSkill || nodes[i].relationshipPayoff)))) {
+      picks = sv.picks;
+      finished = sv.finished === true && picks.length === nodes.length;
+    }
+  } catch (e) {
+  }
+  const save = () => {
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify({ picks, finished }));
+    } catch (e) {
+    }
+  };
+  const btn = (cls, act, label, extra = {}) => h("button", __spreadValues({ class: cls, "data-act": act }, extra), label);
+  const art = (name, caption, cls = "sceneArt") => h("figure", { class: cls }, h("img", __spreadValues({ src: "art/" + name + ".webp", alt: caption }, cls === "heroArt" ? { fetchpriority: "high" } : { loading: "lazy" })));
+  const headline = (s) => String(s != null ? s : "").replace(/^《|》$/g, "");
+  function heatOf(list) {
+    const m = list.filter((v, i) => v === nodes[i].james).length, n = list.length;
+    if (!n) return 0;
+    if (m >= 3 && m / n >= 0.6) return 2;
+    if (m >= 2 && m / n >= 0.4 || list[n - 1] === nodes[n - 1].james) return 1;
+    return 0;
+  }
+  const forum = (value, phase, key, closing = false, option = null, special2 = null) => {
+    var _a2, _b;
+    return (_b = (_a2 = window.FORUM) == null ? void 0 : _a2.render({
+      headline: headline(value),
+      phase,
+      key,
+      option,
+      special: special2,
+      closing,
+      heat: heatOf(closing ? picks : picks.slice(0, idx).concat(selected === null ? [] : [selected]))
+    })) != null ? _b : null;
+  };
+  function home() {
+    return [
+      h(
+        "section",
+        { class: "hero" },
+        h(
+          "div",
+          { class: "heroText" },
+          h("div", { class: "kicker" }, "生涯模式 / 名利、篮球与论坛"),
+          h("h1", null, h("span", { class: "heroLead" }, "选秀出道，"), "这次你要活成谁？"),
+          h("p", null, "同一场球，教练看录像，球迷看比分，评论区看截图。你决定怎么打球，他们决定怎么记住你。"),
+          h("div", { class: "actions" }, picks.length ? [btn("primary", "continue", finished ? "查看生涯结局" : "继续我的生涯"), btn("ghost", "reset", "开启新生涯")] : btn("primary", "start", "进入选秀夜"))
+        ),
+        art("arena", "球员从昏暗通道走向球场", "heroArt")
+      ),
+      h("p", { class: "under" }, nodes.length + " 站 · " + routes.length + " 位球星原型")
+    ];
+  }
+  function lastSkill(before) {
+    return picks.slice(0, before).map((v, i) => {
+      var _a2;
+      return (_a2 = nodes[i].options[v]) == null ? void 0 : _a2.skill;
+    }).filter(Boolean).at(-1);
+  }
+  function trustAt(before) {
+    return picks.slice(0, before).reduce((t, v, i) => {
+      var _a2, _b;
+      const n = nodes[i];
+      return t + (n.relationship ? (_b = (_a2 = n.options[v]) == null ? void 0 : _a2.trust) != null ? _b : n.relationshipPayoff && v === n.options.length ? 2 : 0 : 0);
+    }, 0);
+  }
+  function special(i) {
+    const n = nodes[i], skill = lastSkill(i);
+    if (n.relationshipPayoff && trustAt(i) >= 3) return {
+      kind: "payoff",
+      text: "把话筒递给他：这一次我们俩一起答。",
+      consequence: "他没接你准备好的客套话，反而主动说：‘他私下早跟我说过，最后一球我来叫。’下次记者再问谁是老大，媒体得先剪掉你们两个互相打断的部分。",
+      forum: "记者本来准备写交棒，结果还得回去学挡拆。"
+    };
+    if (n.useSkill && skill) return {
+      kind: "skill",
+      text: "用我练过的招：" + skill,
+      consequence: "你亮出「" + skill + "」，原本被封死的回合多了一种解法。助教把这套战术留到最后两分钟。",
+      forum: "赛前都说他就那两下，结果多出来那一下没人会防。"
+    };
+    return null;
+  }
+  function play() {
+    const n = nodes[idx], bonus = special(idx), recalled = selected === n.options.length, choice = selected === null ? null : recalled ? bonus : n.options[selected];
+    const relation = n.relationship && trustAt(idx) >= 3 ? "他没让公关先审问题，自己拖了把椅子坐到你旁边。" : n.relationship && trustAt(idx) <= -2 ? "他听见记者提到自己，没像以前那样留下来等你。" : "";
+    const locker = choice && n.relationship ? recalled ? "他接过话筒，没有照公关写的念。" : choice.trust > 0 ? "散场后，他留了下来，愿意和你再聊两句。" : choice.trust < 0 ? "他没当场接话。下次战术会上，你得先把今天这句话讲清楚。" : "他听完点了下头，等回更衣室再聊。" : "";
+    const skill = lastSkill(idx);
+    const chapterArt = n.relationship || /历史评价|里程碑|读书/.test(n.phase) ? ["press", "赛后的采访席与麦克风"] : idx === 0 || /告别/.test(n.phase) ? ["arena", "球馆入场通道"] : /败局|总决赛|2020|垃圾时间|庆祝/.test(n.phase) ? ["court", "球场上正要出手的球员"] : null;
+    const choiceBtn = (i, letter, text, pressed, extra) => h("button", __spreadValues({ class: "choice", "aria-pressed": String(pressed) }, extra), h("span", { class: "letter" }, letter), h("span", null, text));
+    return h(
+      "div",
+      { class: "play" },
+      h(
+        "section",
+        { class: "card" },
+        chapterArt ? art(...chapterArt, "mobileArt") : null,
+        h("div", { class: "tags" }, h("span", { class: "kicker" }, n.phase)),
+        h("h1", { tabindex: "-1" }, n.title),
+        h("p", { class: "context" }, n.context),
+        relation ? h("div", { class: "note" }, h("b", null, "镜头还没开："), relation) : null,
+        n.useSkill && skill ? h("div", { class: "note" }, h("b", null, "你此前练过："), skill + "。这招可以带进这一回合。") : null,
+        h(
+          "div",
+          { class: "choices" },
+          n.options.map((o, i) => choiceBtn(i, letters[i], o.text, selected === i, { "data-pick": i })),
+          bonus ? choiceBtn(-1, "★", bonus.text, recalled, { "data-act": "recall" }) : null
+        ),
+        choice ? [
+          h(
+            "div",
+            { class: "feedback" },
+            h("p", null, h("b", null, "即时结果："), choice.consequence),
+            locker ? h("p", null, h("b", null, "更衣室反应："), locker) : null
+          ),
+          forum(choice.forum, n.phase, idx, false, selected, recalled ? bonus.kind : null)
+        ] : null,
+        h(
+          "div",
+          { class: "controls" },
+          btn("ghost", idx ? "back" : "home", idx ? "上一站" : "首页"),
+          btn("primary", "next", idx === nodes.length - 1 ? "公布生涯结局" : "确定 · 进入下一站", { disabled: selected === null })
+        )
+      ),
+      h(
+        "aside",
+        { class: "side" },
+        h("div", { class: "kicker" }, "生涯进度"),
+        h("h2", null, "第 " + (idx + 1) + " / " + nodes.length + " 站"),
+        h("div", { class: "bar", role: "progressbar", "aria-label": "生涯进度", "aria-valuemin": 0, "aria-valuemax": nodes.length, "aria-valuenow": idx + 1 }, h("div", { width: (idx + 1) / nodes.length * 100 + "%" })),
+        skill ? h("div", { class: "note" }, h("b", null, "已练技术"), h("br"), skill) : null,
+        chapterArt ? art(...chapterArt) : null
+      )
+    );
+  }
+  const shortName = (n) => n.includes("魔术师") ? "魔术师" : n.includes("科比") ? "科比" : n.includes("阿德托昆博") ? "字母哥" : n.split("·").pop();
+  const STEEP = 5;
+  const STAR = { "詹姆斯": 14, "科比": 6, "乔丹": 6, "库里": 4, "杜兰特": 2.5 };
+  function getResult() {
+    const james = routes.find((r) => r.name.includes("詹姆斯"));
+    const exact = nodes.every((n, i) => n.james === picks[i]);
+    if (exact && james) return { exact, mix: [{ r: james, pct: 100 }], other: 0 };
+    const raw = routes.map((r) => {
+      const m = r.anchors.filter(([i, o]) => picks[i] === o).length;
+      return { r, m, w: Math.pow(m / r.anchors.length, STEEP) * (STAR[shortName(r.name)] || 1) };
+    }).filter((x) => x.m > 0).sort((a, b) => b.w - a.w || b.m - a.m);
+    const sum = raw.reduce((t, x) => t + x.w, 0);
+    const mix = sum ? raw.slice(0, 4).map((x) => ({ r: x.r, pct: Math.round(x.w / sum * 100) })).filter((x) => x.pct >= 3) : [];
+    let over = mix.reduce((t, x) => t + x.pct, 0) - 100;
+    for (let k = mix.length - 1; k >= 0 && over > 0; k--) {
+      const cut = Math.min(over, mix[k].pct - 1);
+      mix[k].pct -= cut;
+      over -= cut;
+    }
+    return { exact: false, mix, other: Math.max(0, 100 - mix.reduce((t, x) => t + x.pct, 0)) };
+  }
+  const badges = {
+    stats: { title: "技术统计优先", one: "赛后看了一眼表格；论坛说这叫认真。", more: "录像还没剪完，你的里程碑海报已经出了三版。", fan: "护卫队：数据是一场一场打出来的，你刷一个试试。", hot: "哥们，你的赛后回顾怎么还能按列排序？" },
+    glory: { title: "镜头必须有我", one: "你知道哪些时刻值得留张照片。", more: "队友在捧杯，你已经选好哪张是封面了。", fan: "护卫队：领袖站C位有什么问题？镜头给谁，是导播说了算。", hot: "队友：我们赢了。海报：我听见的是他赢了。" },
+    exit: { title: "阵容滑动解锁", one: "你看了看下份合同，不等于已经订了机票。", more: "论坛还在等复盘，你已经开始对比下一站的首发名单。", fan: "护卫队：自由球员选队是规则给的权利，现在人人都这么干。", hot: "下赛季的阵容深度表怎么已经有四个城市了？" },
+    mic: { title: "麦克风在我手里", one: "别人还在起草标题，你先把自己的版本讲了。", more: "记者准备了五个问题，你一句话给他写完了五篇稿。", fan: "护卫队：敢开口就有人骂，不开口又说没担当，怎么都不对。", hot: "媒体日主持人：我本来只准备问一个问题。" },
+    solo: { title: "关键球只信自己", one: "最后一球你自己来。全场都知道，包括对面。", more: "战术板上的最后一攻只画了一个箭头，指向你自己。", fan: "护卫队：敢投关键球的人，才配被记住。", hot: "最后一攻的战术板：一个箭头，指向他自己。" },
+    loyal: { title: "一座城等到老", one: "你选了留下，论坛顺手查了一下球队的补强记录。", more: "忠诚是真的，等了这么多年的替补中锋也是真的没来。", fan: "护卫队：一人一城，这年头你再找一个给我看看。", hot: "铜像的位置圈好了，替补中锋的位置还空着。" },
+    quiet: { title: "数据栏查无此人", one: "脏活你干了，集锦里没剪进去。", more: "集锦剪辑师至今没找到你的素材，对面核心倒是一直记得你。", fan: "护卫队：懂球的看防守，不懂的才只看得分栏。", hot: "集锦里找不到他，对面核心的噩梦里全是他。" },
+    ride: { title: "含金量计算器", one: "你挑了一支会打球的队，论坛开始算你占几成。", more: "戒指戴上了，论坛的含金量计算器到现在还没关机。", fan: "护卫队：选对球队也是实力，规则又没拦着。", hot: "戒指是真的，含金量讨论楼也是真的盖到了第 400 页。" },
+    pass: { title: "关键球又传了", one: "被包夹你就传，评论区有人替你数了次数。", more: "空位队友投了一晚上，评论区问你为什么不自己来。", fan: "护卫队：传给空位是正确的篮球，投丢了又不是老大的错。", hot: "关键球他又传了，空位那位已经开始热身。" },
+    rest: { title: "养生馆常驻", one: "你少打了几场，买了票的球迷记住了。", more: "背靠背的出战名单上，你的名字后面总跟着两个字：轮休。", fan: "护卫队：留着腿打季后赛，这叫对冠军负责。", hot: "今晚出战名单：轮休。季后赛见。" },
+    nice: { title: "公关部满分答卷", one: "你的回答谁都不得罪，评论区照样打了起来。", more: "记者想要一个标题，你每次都给他一篇通稿。", fan: "护卫队：不踩别人就叫没立场？那你们到底想听什么。", hot: "他的回答谁都不得罪，评论区替他把人得罪完了。" },
+    range: { title: "没进叫浪", one: "你把出手点往外挪了一步，投丢的那几个被剪成了合集。", more: "你的三分集锦有两个版本：粉丝剪的叫时代，黑子剪的叫打铁。", fan: "护卫队：空间是投出来的，丢几个怎么了。", hot: "粉丝剪的叫时代，黑子剪的叫打铁，素材是同一场。" },
+    late: { title: "早干嘛去了", one: "你练出了新招，去年说你不会的帖子被顶了上来。", more: "你每补一块短板，论坛就翻出一条“他根本不会这个”的旧帖。", fan: "护卫队：能补短板的才叫巨星，谁一出道就十项全能。", hot: "去年说他不会这招的帖子，今天被顶上了首页。" },
+    mentor: { title: "提前上岗当教练", one: "你把球交给年轻人，论坛问你是不是打不动了。", more: "你带的新人越打越好，论坛开始讨论你还剩多少场球。", fan: "护卫队：带新人是格局，不是退场。", hot: "新人把球又传了回来，他说：再来一次。" }
+  };
+  const JAMES_KEYS = ["stats", "glory", "exit", "mic"];
+  function audit() {
+    const sums = Object.fromEntries(Object.keys(badges).map((k) => [k, 0]));
+    const flagged = [];
+    let jamesPicks = 0;
+    picks.forEach((choice, i) => {
+      const o = nodes[i].options[choice];
+      const tags = [.../* @__PURE__ */ new Set([...(o == null ? void 0 : o.satire) || [], ...(o == null ? void 0 : o.ledger) || []])].filter((k) => Object.prototype.hasOwnProperty.call(sums, k));
+      if (tags.length) {
+        flagged.push({ i, o, tags });
+        tags.forEach((k) => sums[k]++);
+      }
+      if (tags.some((k) => JAMES_KEYS.includes(k))) jamesPicks++;
+    });
+    const dimensions = Object.keys(sums).filter((k) => sums[k] > 0);
+    const jamesDims = JAMES_KEYS.filter((k) => sums[k] > 0), jamesPoints = JAMES_KEYS.reduce((t, k) => t + sums[k], 0);
+    const leaning = jamesPicks >= 3 && jamesDims.length >= 2 && jamesPoints >= 4;
+    return { sums, flagged, dimensions, leaning };
+  }
+  let lastPoster = null, posterBusy = false;
+  async function openPoster() {
+    if (posterBusy || !lastPoster) return;
+    posterBusy = true;
+    const data = lastPoster;
+    let url = "", blob = null;
+    try {
+      blob = await window.POSTER.toBlob(window.POSTER.draw(data));
+      url = URL.createObjectURL(blob);
+    } catch (e) {
+      posterBusy = false;
+      const st = app.querySelector(".posterStatus");
+      if (st) st.textContent = "海报没生成出来，再点一次试试。";
+      return;
+    }
+    const close = () => {
+      var _a2;
+      modal.remove();
+      URL.revokeObjectURL(url);
+      posterBusy = false;
+      (_a2 = document.querySelector('[data-act="poster"]')) == null ? void 0 : _a2.focus();
+    };
+    const closeBtn = h("button", { class: "ghost", type: "button" }, "关闭");
+    closeBtn.addEventListener("click", close);
+    const postBtn = h("button", { class: "primary", type: "button" }, "发到虎扑");
+    const tip = h("p", { class: "small posterTip", "aria-live": "polite" }, "这是你这份生涯的海报。点「发到虎扑」会打开发帖编辑器，你确认后才会发出。");
+    const stages = { checking: "正在确认登录状态…", uploading: "正在上传海报…", opening: "正在打开发帖编辑器…" };
+    postBtn.addEventListener("click", async () => {
+      if (postBtn.disabled) return;
+      postBtn.disabled = true;
+      const res = await window.PLATFORM.share({
+        blob,
+        title: "我的生涯成分：" + data.heading + "｜选秀出道，这次你要活成谁？",
+        content: "我在《选秀出道，这次你要活成谁？》打完了 " + nodes.length + " 站生涯，成分鉴定：" + (data.mixText || "自成一派") + "。你呢，这次要活成谁？",
+        onStage: (k) => {
+          tip.textContent = stages[k] || "";
+        }
+      });
+      tip.textContent = res.msg;
+      postBtn.disabled = false;
+    });
+    const modal = h(
+      "div",
+      { class: "posterModal", role: "dialog", "aria-modal": "true", "aria-label": "晒战绩海报" },
+      h("div", { class: "posterBox" }, h("img", { src: url, alt: "我的生涯结局海报：" + data.heading }), tip, h("div", { class: "actions posterActions" }, postBtn, closeBtn))
+    );
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) close();
+    });
+    document.body.append(modal);
+    postBtn.focus();
+  }
+  function result() {
+    const { exact, mix, other } = getResult(), a = audit();
+    const heading = mix.length ? mix.slice(0, 2).map((x) => shortName(x.r.name) + " " + x.pct + "%").join(" + ") : "自成一派";
+    const mixText = mix.map((x) => shortName(x.r.name) + " " + x.pct + "%").join("、") + (other ? "、其他球星 " + other + "%" : "");
+    const opener = exact ? "真正的詹姆斯。从选秀夜打到最后一场发布会，连场外的几次关键决定都对上了。首冠只是把你送上论坛首页。" : a.leaning ? "鉴定备注：你这路子，有点詹。数据、话筒和下一份阵容名单，刚好都排在你最先要看的东西里。" : mix.length ? "按你这 " + nodes.length + " 站的选择，论坛给你做了一次成分鉴定。像谁，不等于复制了谁的冠军数。" : "你的路线对不上任何一位球星原型。论坛没能给你贴一个整齐的标签。";
+    const ranked = a.dimensions.sort((x, y) => a.sums[y] - a.sums[x]).slice(0, 4);
+    const trust = trustAt(nodes.length), locker = trust >= 3 ? "遇到问题，他愿意在同一个镜头里和你把话讲完。" : trust <= -2 ? "球可以照传，但散场后他先走了。" : "对外各说各的，回队里还能看同一份录像。";
+    const hot = a.sums.stats >= 2 && a.sums.mic >= 2 ? "赛后问你今天怎么赢的，你说稍等，我把历史划成三个阶段给你讲。" : a.sums.exit >= 2 && a.sums.glory >= 2 ? "主场字幕才打出下赛季再见，他已经在新城市采访里说我们了。" : ranked.length ? badges[ranked[0]].hot : "这回没刷出任何黑料。评论区决定延长讨论时间。";
+    lastPoster = {
+      heading,
+      opener,
+      hot,
+      count: nodes.length,
+      mixText,
+      players: mix.map(({ r, pct }) => ({ name: r.name, short: shortName(r.name), title: r.title, pct })),
+      other,
+      badges: ranked.map((k) => ({ title: badges[k].title, count: a.sums[k], line: a.sums[k] === 1 ? badges[k].one : badges[k].more }))
+    };
+    const li = (title, text) => h("li", null, h("b", null, title), h("p", { class: "chosen" }, text));
+    return h(
+      "section",
+      { class: "card result" },
+      h("div", { class: "kicker" }, "终场哨 / 成分鉴定"),
+      h("h1", { tabindex: "-1" }, heading),
+      h("p", { class: "context" }, opener),
+      mix.length ? [
+        h("h2", null, "你的生涯成分"),
+        h(
+          "div",
+          { class: "mix" },
+          mix.map(({ r, pct }) => h("div", { class: "mixRow" }, h("div", { class: "mixHead" }, h("b", null, r.name), h("span", { class: "mixPct" }, pct + "%")), h("div", { class: "mixBar" }, h("div", { width: pct + "%" })), h("p", { class: "chosen" }, r.title))),
+          other ? h("div", { class: "mixRow" }, h("div", { class: "mixHead" }, h("b", { class: "mixOther" }, "其他球星"), h("span", { class: "mixPct" }, other + "%")), h("div", { class: "mixBar" }, h("div", { width: other + "%" }))) : null
+        ),
+        h("p", { class: "chosen mb" }, mix[0].r.name + "：" + mix[0].r.description)
+      ] : null,
+      forum(hot, "生涯结算", null, true),
+      ranked.length ? [h("h2", null, "论坛翻出来的旧账"), h("div", { class: "resultGrid mb" }, ranked.map((k) => h(
+        "div",
+        { class: "score" },
+        h("b", null, badges[k].title),
+        h("p", null, a.sums[k] === 1 ? badges[k].one : badges[k].more),
+        h("p", { class: "small" }, badges[k].fan),
+        h("span", { class: "small" }, "触发 " + a.sums[k] + " 次")
+      )))] : null,
+      h("div", { class: "note" }, h("b", null, "更衣室关系："), locker),
+      h("div", { class: "actions sectionEnd" }, btn("primary", "poster", "晒战绩"), btn("ghost", "reset", "再开一个生涯"), btn("ghost", "back", "改最后一站")),
+      h("p", { class: "small posterStatus", "aria-live": "polite" }),
+      a.flagged.length ? h("details", null, h("summary", null, "翻看这几笔旧账"), h("ol", null, a.flagged.map(({ i, o, tags }) => li(nodes[i].title, o.text + " · " + tags.map((k) => badges[k].title).join("、"))))) : null,
+      h("details", null, h("summary", null, "看看我的每一步"), h("ol", null, nodes.map((n, i) => {
+        var _a2, _b;
+        return li(n.title, ((_a2 = n.options[picks[i]]) == null ? void 0 : _a2.text) || ((_b = special(i)) == null ? void 0 : _b.text) || "");
+      }))),
+      h(
+        "details",
+        null,
+        h("summary", null, "展开 20 位球星路线与史料"),
+        h("p", { class: "small" }, "剧情、采访台词与论坛回帖是游戏演绎。以下是取材参考。"),
+        h("ol", null, routes.map((r) => h("li", null, h("b", null, r.name), " · " + r.title))),
+        h("ul", { class: "sources" }, sources.map((s) => h("li", null, s.text, s.site ? h("span", { class: "small" }, " · " + s.site) : null)))
+      )
+    );
+  }
+  function draw(advance = false) {
+    var _a2;
+    const view = page === "home" ? home() : page === "result" ? result() : play();
+    app.replaceChildren(...[view].flat());
+    if (advance) {
+      window.scrollTo(0, 0);
+      (_a2 = app.querySelector("h1[tabindex]")) == null ? void 0 : _a2.focus({ preventScroll: true });
+    }
+  }
+  function resume() {
+    var _a2;
+    if (finished) {
+      page = "result";
+      idx = nodes.length - 1;
+    } else {
+      page = "play";
+      idx = Math.min(picks.length, nodes.length - 1);
+      selected = (_a2 = picks[idx]) != null ? _a2 : null;
+    }
+    draw(true);
+  }
+  (_a = document.querySelector("[data-home]")) == null ? void 0 : _a.addEventListener("click", () => {
+    page = "home";
+    draw(true);
+  });
+  app.addEventListener("click", (e) => {
+    var _a2, _b, _c, _d;
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.pick !== void 0) {
+      selected = Number(b.dataset.pick);
+      draw();
+      (_a2 = app.querySelector('[data-pick="' + selected + '"]')) == null ? void 0 : _a2.focus({ preventScroll: true });
+      return;
+    }
+    switch (b.dataset.act) {
+      case "recall": {
+        const n = nodes[idx];
+        if (special(idx)) {
+          selected = n.options.length;
+          draw();
+          (_b = app.querySelector('[data-act="recall"]')) == null ? void 0 : _b.focus({ preventScroll: true });
+        }
+        break;
+      }
+      case "poster":
+        openPoster();
+        break;
+      case "continue":
+      case "start":
+        (_c = window.PLATFORM) == null ? void 0 : _c.applySafeTop();
+        resume();
+        break;
+      case "home":
+        page = "home";
+        draw(true);
+        break;
+      case "reset":
+        picks = [];
+        finished = false;
+        save();
+        resume();
+        break;
+      case "back":
+        if (page === "result") {
+          idx = nodes.length - 1;
+          page = "play";
+        } else idx = Math.max(0, idx - 1);
+        selected = (_d = picks[idx]) != null ? _d : null;
+        draw(true);
+        break;
+      case "next":
+        if (!Number.isInteger(selected)) return;
+        picks = picks.slice(0, idx);
+        picks.push(selected);
+        finished = picks.length === nodes.length;
+        save();
+        if (finished) page = "result";
+        else {
+          idx++;
+          selected = null;
+        }
+        draw(true);
+        break;
+    }
+  });
+  draw();
+  window.__appBooted = true;
+  const ready = () => {
+    if (!app.querySelector("button")) return;
+    const go = () => {
+      var _a2, _b;
+      return (_b = (_a2 = window.ShaperPerformance) == null ? void 0 : _a2.markReady) == null ? void 0 : _b.call(_a2);
+    };
+    if (window.requestAnimationFrame) requestAnimationFrame(() => requestAnimationFrame(go));
+    else go();
+  };
+  ready();
+  window.addEventListener("shaper:performance:reset", ready);
 })();
 </script>
-<script defer src="dom.js"></script><script defer src="data.js"></script><script defer src="forum.js"></script><script defer src="poster.js"></script><script defer src="game.js"></script></head><body>
-<header class="top"><button type="button" class="wordmark" data-home aria-label="回到首页"><span class="ball" aria-hidden="true">◉</span> 这次你要活成谁？</button><span class="edition"><b>V0.6</b></span></header>
-<main id="app" aria-live="polite"><p>正在进入球馆…</p></main>
-<noscript>请启用 JavaScript 后试玩。</noscript>
-
+<script>
+/* 兜底：脚本没能启动时（旧内核不兼容、脚本出错），首屏仍然可见，这里再给一个重试入口，避免按钮点了没反应。 */
+(function () {
+  if (window.__appBooted) return;
+  var app = document.getElementById('app');
+  if (!app) return;
+  var box = document.createElement('div'); box.className = 'bootFail';
+  var p = document.createElement('p'); p.textContent = '游戏没有完全加载出来。可以点下面的按钮重新加载；如果一直不行，请把虎扑 App 升级到最新版再试。';
+  var b = document.createElement('button'); b.className = 'primary'; b.type = 'button'; b.textContent = '重新加载';
+  b.addEventListener('click', function () { window.location.reload(); });
+  box.appendChild(p); box.appendChild(b);
+  var actions = app.querySelector('.actions');
+  if (actions && actions.parentNode) actions.parentNode.replaceChild(box, actions); else app.appendChild(box);
+})();
+</script>
 </body></html>
